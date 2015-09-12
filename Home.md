@@ -1,4 +1,4 @@
-Bit.js は、低レベルで汎用的なビット操作を集約したライブラリです。
+Bit.js は、低レベルなビット操作関数を集約したライブラリです。
 
 ```js
 // bit shift and mask operation

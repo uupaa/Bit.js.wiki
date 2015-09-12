@@ -1,0 +1,24 @@
+Bit.js は、低レベルで汎用的なビット操作を集約したライブラリです。
+
+```js
+// bit shift and mask operation
+Bit.mask(0x1234, 4, 4); // -> 0x3
+
+// population count (counting 1 bits)
+Bit.popcnt(0x6); // -> 2
+
+// Number of Leading Zero
+Bit.nlz(0x6); // -> 29
+
+// Number of Training Zero
+Bit.ntz(0x6); // -> 1
+
+Bit.toBinaryFormatString(0x10001000, { comma: true })
+// -> "0001,0000,0000,0000,0001,0000,0000,0000"
+
+Bit.toBinaryFormatString(Bit.toIEEE754FloatFormat(0.15625),  { comma: true })
+// -> "0011,1110,0010,0000,0000,0000,0000,0000"
+
+Bit.toBinaryFormatString(Bit.toIEEE754DoubleFormat(0.15625), { comma: true })
+// -> "0011,1111,1100,0100,0000,0000,0000,0000 0000,0000,0000,0000,0000,0000,0000,0000"
+```

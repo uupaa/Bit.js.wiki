@@ -4,6 +4,9 @@ Bit.js は、低レベルなビット操作関数を集約したライブラリ�
 // bit shift and mask operation
 Bit.mask(0x1234, 4, 4); // -> 0x3
 
+// pickup bits
+Bit.pick(0x1234, 3, 0); // -> 0x3
+
 // population count (counting 1 bits)
 Bit.popcnt(0x6); // -> 2
 

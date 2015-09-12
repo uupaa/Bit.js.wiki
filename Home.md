@@ -16,9 +16,11 @@ Bit.ntz(0x6); // -> 1
 Bit.toBinaryFormatString(0x10001000, { comma: true })
 // -> "0001,0000,0000,0000,0001,0000,0000,0000"
 
+// IEEE754 単精度フォーマットの内部表現を取得します
 Bit.toBinaryFormatString(Bit.toIEEE754FloatFormat(0.15625),  { comma: true })
 // -> "0011,1110,0010,0000,0000,0000,0000,0000"
 
+// IEEE754 倍精度フォーマットの内部表現を取得します
 Bit.toBinaryFormatString(Bit.toIEEE754DoubleFormat(0.15625), { comma: true })
 // -> "0011,1111,1100,0100,0000,0000,0000,0000 0000,0000,0000,0000,0000,0000,0000,0000"
 ```

@@ -13,6 +13,9 @@ Bit.nlz(0x6); // -> 29
 // Number of Training Zero
 Bit.ntz(0x6); // -> 1
 
+// バイナリ文字列化します
+Bit.toBinaryFormatString(0x10001000, { comma: true, width: 16 })
+// -> "0001,0000,0000,0000"
 Bit.toBinaryFormatString(0x10001000, { comma: true })
 // -> "0001,0000,0000,0000,0001,0000,0000,0000"
 

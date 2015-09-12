@@ -5,8 +5,7 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 
 ## API
 
-- [Bit.mask](#bitmask) - ビットマスクを行い unsigned な数値として取り出します
-- [Bit.pick](#bitpick) - ビットA から ビットB までを unsigned な数値として取り出します
+- [Bit.pick](#bitpick) - ビット列を指定された長さ分ピックアップします
 - [Bit.popcnt](#bitpopcnt) - 1 のビットをカウントします
 - [Bit.nlz](#bitnlz) - 先頭から 0 のビットが何個連続しているかカウントします
 - [Bit.ntz](#bitntz) - 末尾から 0 のビットが何個連続しているかカウントします
@@ -14,53 +13,35 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 - [Bit.toIEEE754FloatFormat](#bittoieee754floatformat) - IEEE754 単精度フォーマットにおける num の内部表現を取得します
 - [Bit.toIEEE754DoubleFormat](#bittoieee754doubleformat) - IEEE754 倍精度フォーマットにおける num の内部表現を取得します
 
-## Bit.mask
-
-Bit.mask(**u32**:UINT32, **shift**:UINT8, **width**:UINT8):UINT32 は、**u32** を右方向に **shift** 分だけシフトを行い、 **width** ビット分を取り出します。  
-特定の場所にあるビット列を unsigned な数値として取り出せます。
-
-```js
-Bit.toBinaryFormatString(0x1234, { comma: true })
-// -> "0000,0000,0000,0000,0001,0010,0011,0100"
-
-Bit.mask(0x1234, 4, 4) // -> 0x3 (4bit 右にシフトして、4bit取り出す)
-Bit.pick(0x1234, 3, 0) // -> 0x3 (bit3 から bit0 までを取り出す)
-(0x1234 >>> 4) & 0x0f  // -> 0x3 (4bit 右にシフトしてから 0x0f でマスクする)
-// "0000,0000,0000,0000,0001,0010,0011,0100"
-//                                     ~~~~  Bit.mask(0x1234, 4, 4)
-//                                     ~~~~  Bit.pick(0x1234, 3, 0)
-//                                     ~~~~  (0x1234 >>> 4) & 0x0f
-
-Bit.mask(0b1000, 3, 1)    // -> 0b1
-Bit.mask(0b1000, 2, 2)    // -> 0b10
-Bit.mask(0b1000, 1, 3)    // -> 0b100
-Bit.mask(0b1000, 0, 4)    // -> 0b1000
-```
-
 ## Bit.pick
 
-Bit.pick(**u32**:UINT32, **begin**:UINT8 = 31, **end**:UINT8 = 0):UINT32 は、**u32** の begin から end までを取り出します。  
-特定の場所にあるビット列を unsigned な数値として取り出せます。  
-begin と end に同じ値を指定すると 1bit 分を取り出します。
+Bit.pick(**u32**:UINT32, **width**:UINT8, **pos**:UINT8 = 31):UINT32 は、**u32** の **pos** で指定した bit position から **width** で指定された長さの ビット列を unsigned な数値として取り出します。  
 
-begin に指定可能な値は 31〜0です。end に指定可能な値は、31〜0です。`begin >= end` が成立する必要があります。
+**width** に指定可能な値は 32〜1です。**pos** に指定可能な値は、31〜0です。  
+**width** の値が **pos** + 1 よりも大きい場合は合は、 pos + 1 の値に補正(縮小)されます。
+
+```
+// bit position
+MSB                                                                                           LSB
++--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
+|31|30|29|28|27|26|25|24|23|22|21|20|19|18|17|16|15|14|13|12|11|10| 9| 8| 7| 6| 5| 4| 3| 2| 1| 0|
++--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
+```
 
 ```js
 Bit.toBinaryFormatString(0x1234, { comma: true })
 // -> "0000,0000,0000,0000,0001,0010,0011,0100"
 
-Bit.mask(0x1234, 4, 4) // -> 0x3 (4bit 右にシフトして、4bit取り出す)
-Bit.pick(0x1234, 3, 0) // -> 0x3 (bit3 から bit0 までを取り出す)
+Bit.pick(0x1234, 4, 7) // -> 0x3 (4bit を bit7 から取り出す)
 (0x1234 >>> 4) & 0x0f  // -> 0x3 (4bit 右にシフトしてから 0x0f でマスクする)
 // "0000,0000,0000,0000,0001,0010,0011,0100"
-//                                     ~~~~  Bit.mask(0x1234, 4, 4)
-//                                     ~~~~  Bit.pick(0x1234, 3, 0)
-//                                     ~~~~  (0x1234 >>> 4) & 0x0f
+//                                ~~~~      Bit.pick(0x1234, 4, 7)
+//                                ~~~~      (0x1234 >>> 4) & 0x0f
 
-Bit.pick(0b1000, 3, 3)    // -> 0b1
-Bit.pick(0b1000, 3, 2)    // -> 0b10
-Bit.pick(0b1000, 3, 1)    // -> 0b100
-Bit.pick(0b1000, 3, 0)    // -> 0b1000
+Bit.pick(0b1000, 1, 3)    // -> 0b1    (pick up 1 bit from bitpos3)
+Bit.pick(0b1000, 2, 3)    // -> 0b10   (pick up 2 bits from bitpos3)
+Bit.pick(0b1000, 3, 3)    // -> 0b100  (pick up 3 bits from bitpos3)
+Bit.pick(0b1000, 4, 3)    // -> 0b1000 (pick up 4 bits from bitpos3)
 ```
 
 ## Bit.popcnt

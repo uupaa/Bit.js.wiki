@@ -15,7 +15,7 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 
 ## Bit.mask
 
-Bit.mask(u32:UINT32, shift:UINT8, width:UINT8):UINT32 は、u32 を右方向に shift し、 width ビット分を取り出します。  
+Bit.mask(**u32**:UINT32, **shift**:UINT8, **width**:UINT8):UINT32 は、**u32** を右方向に **shift** 分だけシフトを行い、 **width** ビット分を取り出します。  
 特定の場所にあるビット列を unsigned な数値として取り出せます。
 
 ```js
@@ -27,7 +27,7 @@ Bit.mask(0x1234, 4, 4) // -> 0x3
 
 ## Bit.popcnt
 
-Bit.popcnt(u32:UINT32):UINT8 は、u32 に存在する 1 のビットをカウントします。
+Bit.popcnt(**u32**:UINT32):UINT8 は、**u32** に存在する 1 のビットをカウントします。
 
 ```js
 Bit.popcnt(0x6)    // -> 2
@@ -36,7 +36,7 @@ Bit.popcnt(0xff)   // -> 8
 
 ## Bit.nlz
 
-Bit.nlz(u32:UINT32):UINT8 は、u32 の先頭から、0 のビットが何個連続しているかカウントします。  
+Bit.nlz(**u32**:UINT32):UINT8 は、**u32** の先頭から、0 のビットが何個連続しているかカウントします。  
 Bit.nlz(0) は 32, Bit.nlz(0xffffffff) は 0 になります。
 
 ```js
@@ -45,7 +45,7 @@ Bit.nlz(0x6) // -> 29
 
 ## Bit.ntz
 
-Bit.ntz(u32:UINT32):UINT8 は、u32 の末尾から、0 のビットが何個連続しているかカウントします。  
+Bit.ntz(**u32**:UINT32):UINT8 は、**u32** の末尾から、0 のビットが何個連続しているかカウントします。  
 Bit.ntz(0) は 32, Bit.ntz(0xffffffff) は 0 になります。
 
 ```js
@@ -54,8 +54,8 @@ Bit.ntz(0x6) // -> 1
 
 ## Bit.toBinaryFormatString
 
-Bit.toBinaryFormatString(u32:UINT32|Uint32Array|NumberArray, options:Object = {}):BinaryFormatString は、
-u32 のビット文字列を取得します。
+Bit.toBinaryFormatString(**u32**:UINT32|Uint32Array|NumberArray, **options**:Object = {}):BinaryFormatString は、
+**u32** のビット文字列を取得します。
 
 | options       | function  |
 |---------------|-----------|
@@ -77,7 +77,7 @@ Bit.toBinaryFormatString([0x1,0x2], { comma: true, width: 8, joint: " | " })
 
 ## Bit.toIEEE754FloatFormat
 
-Bit.toIEEE754FloatFormat(num:Number):UINT32 は、IEEE754 単精度フォーマットにおける num の内部表現を取得します。
+Bit.toIEEE754FloatFormat(**num**:Number):UINT32 は、IEEE754 単精度フォーマットにおける **num** の内部表現を取得します。
 
 ```js
 var r = Bit.toIEEE754FloatFormat(0.15625);
@@ -88,7 +88,7 @@ Bit.toBinaryFormatString(r, { comma: true })
 
 ## Bit.toIEEE754DoubleFormat
 
-Bit.toIEEE754DoubleFormat(num:Number):Uint32Array は、IEEE754 倍精度フォーマットにおける num の内部表現を取得します。  
+Bit.toIEEE754DoubleFormat(**num**:Number):Uint32Array は、IEEE754 倍精度フォーマットにおける **num** の内部表現を取得します。  
 戻り値は 上位32bit と 下位32bit を格納した Uint32Array([上位32, 下位32]) です。
 
 ```js
@@ -96,3 +96,4 @@ var r = Bit.toIEEE754FloatFormat(0.15625);
 Bit.toIEEE754DoubleFormat(r, { comma: true })
 // -> "0011,1110,0010,0000,0000,0000,0000,0000"
 ```
+

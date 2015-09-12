@@ -5,17 +5,18 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 
 ## API
 
-- [Bit.mask](#bitmask) - 
-- [Bit.popcnt](#bitpopcnt) - 
-- [Bit.nlz](#bitnlz) -
-- [Bit.ntz](#bitntz) -
-- [Bit.toBinaryFormatString](#bittobinaryformatstring) -
-- [Bit.toIEEE754FloatFormat](#bittoieee754floatformat) -
-- [Bit.toIEEE754DoubleFormat](#bittoieee754doubleformat) -
+- [Bit.mask](#bitmask) - ビットマスクを行い unsigned な数値として取り出します
+- [Bit.popcnt](#bitpopcnt) - 1 のビットをカウントします
+- [Bit.nlz](#bitnlz) - 先頭から 0 のビットが何個連続しているかカウントします
+- [Bit.ntz](#bitntz) - 末尾から 0 のビットが何個連続しているかカウントします
+- [Bit.toBinaryFormatString](#bittobinaryformatstring) - ビット文字列を取得します
+- [Bit.toIEEE754FloatFormat](#bittoieee754floatformat) - IEEE754 単精度フォーマットにおける num の内部表現を取得します
+- [Bit.toIEEE754DoubleFormat](#bittoieee754doubleformat) - IEEE754 倍精度フォーマットにおける num の内部表現を取得します
 
 ## Bit.mask
 
-Bit.mask(u32:UINT32, shift:UINT8, width:UINT8):UINT32 は、u32 を 右方向に shift し、 width ビット分を取り出します。
+Bit.mask(u32:UINT32, shift:UINT8, width:UINT8):UINT32 は、u32 を右方向に shift し、 width ビット分を取り出します。  
+特定の場所にあるビット列を unsigned な数値として取り出せます。
 
 ```js
 Bit.mask(0x1234, 4, 4) // -> 0x3
@@ -26,7 +27,7 @@ Bit.mask(0x1234, 4, 4) // -> 0x3
 
 ## Bit.popcnt
 
-Bit.popcnt(u32:UINT32):UINT8 は、u32 から 1 のビットの数を数えます。
+Bit.popcnt(u32:UINT32):UINT8 は、u32 に存在する 1 のビットをカウントします。
 
 ```js
 Bit.popcnt(0x6)    // -> 2
@@ -54,7 +55,7 @@ Bit.ntz(0x6) // -> 1
 ## Bit.toBinaryFormatString
 
 Bit.toBinaryFormatString(u32:UINT32|Uint32Array|NumberArray, options:Object = {}):BinaryFormatString は、
-u32 のビット文字列を返します。
+u32 のビット文字列を取得します。
 
 | options       | function  |
 |---------------|-----------|

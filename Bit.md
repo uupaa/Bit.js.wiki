@@ -6,6 +6,7 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 ## API
 
 - [Bit.mask](#bitmask) - ビットマスクを行い unsigned な数値として取り出します
+- [Bit.pick](#bitpick) - ビットA から ビットB までを unsigned な数値として取り出します
 - [Bit.popcnt](#bitpopcnt) - 1 のビットをカウントします
 - [Bit.nlz](#bitnlz) - 先頭から 0 のビットが何個連続しているかカウントします
 - [Bit.ntz](#bitntz) - 末尾から 0 のビットが何個連続しているかカウントします
@@ -19,10 +20,47 @@ Bit.mask(**u32**:UINT32, **shift**:UINT8, **width**:UINT8):UINT32 は、**u32** 
 特定の場所にあるビット列を unsigned な数値として取り出せます。
 
 ```js
-Bit.mask(0x1234, 4, 4) // -> 0x3
+Bit.toBinaryFormatString(0x1234, { comma: true })
+// -> "0000,0000,0000,0000,0001,0010,0011,0100"
 
-// これは以下のコードと等価です
-(0x1234 >>> 4) & 0x0f  // -> 0x3
+Bit.mask(0x1234, 4, 4) // -> 0x3 (4bit 右にシフトして、4bit取り出す)
+Bit.pick(0x1234, 3, 0) // -> 0x3 (bit3 から bit0 までを取り出す)
+(0x1234 >>> 4) & 0x0f  // -> 0x3 (4bit 右にシフトしてから 0x0f でマスクする)
+// "0000,0000,0000,0000,0001,0010,0011,0100"
+//                                     ~~~~  Bit.mask(0x1234, 4, 4)
+//                                     ~~~~  Bit.pick(0x1234, 3, 0)
+//                                     ~~~~  (0x1234 >>> 4) & 0x0f
+
+Bit.mask(0b1000, 3, 1)    // -> 0b1
+Bit.mask(0b1000, 2, 2)    // -> 0b10
+Bit.mask(0b1000, 1, 3)    // -> 0b100
+Bit.mask(0b1000, 0, 4)    // -> 0b1000
+```
+
+## Bit.pick
+
+Bit.pick(**u32**:UINT32, **begin**:UINT8 = 31, **end**:UINT8 = 0):UINT32 は、**u32** の begin から end までを取り出します。  
+特定の場所にあるビット列を unsigned な数値として取り出せます。  
+begin と end に同じ値を指定すると 1bit 分を取り出します。
+
+begin に指定可能な値は 31〜0です。end に指定可能な値は、31〜0です。`begin >= end` が成立する必要があります。
+
+```js
+Bit.toBinaryFormatString(0x1234, { comma: true })
+// -> "0000,0000,0000,0000,0001,0010,0011,0100"
+
+Bit.mask(0x1234, 4, 4) // -> 0x3 (4bit 右にシフトして、4bit取り出す)
+Bit.pick(0x1234, 3, 0) // -> 0x3 (bit3 から bit0 までを取り出す)
+(0x1234 >>> 4) & 0x0f  // -> 0x3 (4bit 右にシフトしてから 0x0f でマスクする)
+// "0000,0000,0000,0000,0001,0010,0011,0100"
+//                                     ~~~~  Bit.mask(0x1234, 4, 4)
+//                                     ~~~~  Bit.pick(0x1234, 3, 0)
+//                                     ~~~~  (0x1234 >>> 4) & 0x0f
+
+Bit.pick(0b1000, 3, 3)    // -> 0b1
+Bit.pick(0b1000, 3, 2)    // -> 0b10
+Bit.pick(0b1000, 3, 1)    // -> 0b100
+Bit.pick(0b1000, 3, 0)    // -> 0b1000
 ```
 
 ## Bit.popcnt

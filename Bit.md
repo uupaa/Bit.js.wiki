@@ -5,6 +5,7 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 
 ## API
 
+- [Bit.mask](#bitmask) - ビットマスクを生成します
 - [Bit.pick](#bitpick) - ビット列を指定された長さ分ピックアップします
 - [Bit.popcnt](#bitpopcnt) - 1 のビットをカウントします
 - [Bit.nlz](#bitnlz) - 先頭から 0 のビットが何個連続しているかカウントします
@@ -12,6 +13,32 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 - [Bit.toBinaryFormatString](#bittobinaryformatstring) - ビット文字列を取得します
 - [Bit.toIEEE754FloatFormat](#bittoieee754floatformat) - IEEE754 単精度フォーマットにおける num の内部表現を取得します
 - [Bit.toIEEE754DoubleFormat](#bittoieee754doubleformat) - IEEE754 倍精度フォーマットにおける num の内部表現を取得します
+
+## Bit.mask
+
+Bit.mask(**width**:UINT8):UINT32 は、幅 **width** のビットマスク値を返します。
+
+```js
+Bit.mask(0)  // -> 0x0000
+Bit.mask(1)  // -> 0x0001
+Bit.mask(2)  // -> 0x0003
+Bit.mask(3)  // -> 0x0007
+Bit.mask(4)  // -> 0x000f
+Bit.mask(5)  // -> 0x001f
+Bit.mask(6)  // -> 0x003f
+Bit.mask(7)  // -> 0x007f
+Bit.mask(8)  // -> 0x00ff
+Bit.mask(9)  // -> 0x01ff
+Bit.mask(10) // -> 0x03ff
+Bit.mask(11) // -> 0x07ff
+Bit.mask(12) // -> 0x0fff
+Bit.mask(13) // -> 0x1fff
+Bit.mask(14) // -> 0x3fff
+Bit.mask(15) // -> 0x7fff
+Bit.mask(16) // -> 0xffff
+Bit.mask(31) // -> 0x7fffffff
+Bit.mask(32) // -> 0xffffffff
+```
 
 ## Bit.pick
 

@@ -5,8 +5,16 @@ Bit.js は、低レベルなビット操作関数を集約したライブラリ�
 Bit.mask(2)             // -> 0x03
 Bit.mask(4)             // -> 0x0f
 
-// bit split
+// bit split by bit-pattern
 Bit.split(0xffff1234, [16,4,4,4,4])  // -> [0xffff,0x1,0x2,0x3,0x4]
+
+// 0xffff1234
+//   ~~~~     -> 16bit mask -> 0xfffff
+//       ~    -> 4bit mask  -> 0x1
+//        ~   -> 4bit mask  -> 0x2
+//         ~  -> 4bit mask  -> 0x3
+//          ~ -> 4bit mask  -> 0x4
+
 
 // population count (counting 1 bits)
 Bit.popcnt(0x6); // -> 2

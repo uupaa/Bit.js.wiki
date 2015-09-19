@@ -11,6 +11,10 @@ Bit.mask(4)     // -> 0x0f
 // Bit.split を使うとビットパターンを簡単に一括で切り出しできます
 Bit.split(0xffff1234, [16,4,4,4,4])  // -> [0xffff,0x1,0x2,0x3,0x4]
 
+// With ES6 Destructuring Assignment
+// ES6 Destructuring Assignment と Bit.split を併用すると以下のように簡便に記述できます。
+var [u16, u8a, u8b] = Bit.split(0x00001234, [16, 8, 8]);
+
 // population count (counting 1 bits)
 Bit.popcnt(0x6) // -> 2
 

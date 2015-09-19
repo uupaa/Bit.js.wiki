@@ -50,7 +50,7 @@ Bit.bin(u32array[0], [1,11,20]) + Bit.bin(u32array[1], [32])
 // --- 開発中のコード ---
 var u32 = 0x0000ffee;
 
-var bits  = Bit.split(u32, [16, 1, 1, 1, 13]); // 先頭 16bit は捨てる
+var bits = Bit.split(u32, [16, 1, 1, 1, 13]); // 先頭 16bit は捨てる
 var a = bits[1]; // -> 1
 var b = bits[2]; // -> 1
 var c = bits[3]; // -> 1

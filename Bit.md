@@ -16,7 +16,7 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 
 ## Bit.mask
 
-Bit.mask(**width**:UINT8):UINT32 は、幅 **width** のビットマスク値を返します。
+Bit.mask(**width**:UINT8):UINT32 は、**width** で指定した幅のビットマスク値を返します。
 
 ```js
 Bit.mask(0)  // -> 0x0000
@@ -115,7 +115,7 @@ Bit.dump(0x6, [32]) // -> "00000000000000000000000000000110(6)"
 ## Bit.bin
 
 Bit.bin(**u32**:UINT32, **pattern**:UINT8Array = null):String は、
-**u32** を **pattern** で切り出し、unsigned な数値の配列に変換後に 2進数の文字列に変換します。
+Bit.split(**u32**, **pattern**)を実行した結果を、2進数の文字列に変換して返します。
 
 **pattern** の書式は [Bit.split](#bitsplit) を参照してください。
 
@@ -131,7 +131,7 @@ Bit.bin(0x12345678, [16,12,4])
 ## Bit.dump
 
 Bit.dump(**u32**:UINT32, **pattern**:UINT8Array = null):String は、
-**u32** を **pattern** で切り出し、unsigned な数値の配列に変換後に 2進数と16進数の文字列に変換します。
+Bit.split(**u32**, **pattern**)を実行した結果を、2進数と16進数の文字列に変換して返します。
 
 **pattern** の書式は [Bit.split](#bitsplit) を参照してください。
 

@@ -40,9 +40,38 @@ Bit.mask(31) // -> 0x7fffffff
 Bit.mask(32) // -> 0xffffffff
 ```
 
+### 応用
+開発の初期段階では Bit.mask や Bit.split を使って手早く記述し、
+
+```js
+var u16 = 0x1234;
+
+// ES5
+var transport_error_indicator    = u16 >>> 15 & Bit.mask(1);
+var payload_unit_start_indicator = u16 >>> 14 & Bit.mask(1);
+var transport_priority           = u16 >>> 13 & Bit.mask(1);
+var PID                          = u16 >>>  0 & Bit.mask(13); 
+
+// ES6 Destructuring Assignment が使える環境では、以下のように Bit.split を利用できます
+var [transport_error_indicator,
+     payload_unit_start_indicator,
+     transport_priority, PID] = Bit.split(u16, [1, 1, 1, 13]);
+```
+
+速度の最適化が必要となった場合は、以下のようにビット演算を使いゴリゴリと書き直すのもよいでしょう。
+
+```js
+var u16 = 0x1234;
+
+var transport_error_indicator    = u16 >>> 15 & 0x1;
+var payload_unit_start_indicator = u16 >>> 14 & 0x1;
+var transport_priority           = u16 >>> 13 & 0x1;
+var PID                          = u16 >>>  0 & 0x1fff; 
+```
+
 ## Bit.split
 
-Bit.split(**u32**:UINT32, **pattern**:UINT8Array = null):Uint32Array は、**u32** を **pattern** で切り出した配列を返します。
+Bit.split(**u32**:UINT32, **pattern**:UINT8Array = null):UINT32Array は、**u32** を **pattern** で切り出した配列を返します。
 
 **pattern** には切り出すビットパターンを0〜32の数値で配列で指定します。
 
@@ -70,6 +99,14 @@ Bit.split(0x12345678, [12,20])
 Bit.split(0x12345678)
 // -> [0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0,
 //     0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0]
+```
+
+### ES6 Destructuring Assignment と共に使用する
+
+ES6 Destructuring Assignment と Bit.split を併用すると以下のように簡便に記述できます。
+
+```js
+var [u16, u8a, u8b] = Bit.split(0x00001234, [16, 8, 8]);
 ```
 
 ## Bit.popcnt

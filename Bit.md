@@ -6,7 +6,7 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 ## API
 
 - [Bit.mask](#bitmask) - ビットマスクを生成します
-- [Bit.split](#bitsplit) - ビットパターンでビット列を一括で切り出します
+- [Bit.split](#bitsplit) - ビット列をビットパターンで切り出します
 - [Bit.popcnt](#bitpopcnt) - 1 のビットをカウントします
 - [Bit.nlz](#bitnlz) - 先頭から 0 のビットが何個連続しているかカウントします
 - [Bit.ntz](#bitntz) - 末尾から 0 のビットが何個連続しているかカウントします
@@ -42,7 +42,7 @@ Bit.mask(32) // -> 0xffffffff
 
 ## Bit.split
 
-Bit.split(**u32**:UINT32, **pattern**:UINT8Array = null):UINT32Array は、**u32** を **pattern** で切り出し、unsigned な数値の配列に変換します。
+Bit.split(**u32**:UINT32, **pattern**:UINT8Array = null):Uint32Array は、**u32** を **pattern** で切り出した配列を返します。
 
 **pattern** には切り出すビットパターンを0〜32の数値で配列で指定します。
 
@@ -203,4 +203,5 @@ Bit.dump(u32Array[0], [1, 11, 20]);
 Bit.dump(u32Array[1], [32]);
 // -> "00000000000000000000000000000000(0)"
 ```
+
 

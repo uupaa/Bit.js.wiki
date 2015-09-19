@@ -43,29 +43,34 @@ Bit.bin(u32array[0], [1,11,20]) + Bit.bin(u32array[1], [32])
 
 ## 開発フェーズと最適化について
 
-実装速度が鍵となる、開発の初期段階では Bit.mask や Bit.split を使って手早く記述し、
-速度の最適化が必要と判明した場合に、ビット演算を使った式で書き直すとよいでしょう。
+実装速度が鍵となる、開発の初期段階では Bit.split や Bit.dump を使って素早く記述し、
+デバッグが終わり、最適化が必要と判明した時に、改めてビット演算を使った式で書き直すとよいでしょう。
 
 ```js
-// 開発中
-var u16 = 0x1234;
+// --- 開発中のコード ---
+var u32 = 0x0000ffee;
 
-// ES5
-var transport_error_indicator    = u16 >>> 15 & Bit.mask(1);
-var payload_unit_start_indicator = u16 >>> 14 & Bit.mask(1);
-var transport_priority           = u16 >>> 13 & Bit.mask(1);
-var PID                          = u16 >>>  0 & Bit.mask(13);
+var bits  = Bit.split(u32, [16, 1, 1, 1, 13]); // 先頭 16bit は捨てる
+var a = bits[1]; // -> 1
+var b = bits[2]; // -> 1
+var c = bits[3]; // -> 1
+var d = bits[4]; // -> 0x1fee
+
+
+// --- 最適化を施したコード ---
+var u32 = 0x0000ffee;
+
+var a = u32 >>> 15 & 0x1;    // -> 1
+var b = u32 >>> 14 & 0x1;    // -> 1
+var c = u32 >>> 13 & 0x1;    // -> 1
+var d = u32 >>>  0 & 0x1fff; // -> 0x1fee 
 ```
 
-```js
-// 最適化を施したコード
-var u16 = 0x1234;
+また、DevTools の watch式 やコンソールに Bit.bin や Bit.dump の結果を表示しつつ実装をすすめると良いでしょう。
 
-var transport_error_indicator    = u16 >>> 15 & 0x1;
-var payload_unit_start_indicator = u16 >>> 14 & 0x1;
-var transport_priority           = u16 >>> 13 & 0x1;
-var PID                          = u16 >>>  0 & 0x1fff; 
-```
+![](https://gyazo.com/f64197968c362f527b9c8589d7e7099f.png)
+![](https://gyazo.com/9b7c4c5e434cd09990cdddaf49303dcd.png)
+
 
 ### Bit.js と ES6
 ES6 の Destructuring Assignment が使える環境では、以下のように Bit.split をさらに便利に使用できます。
@@ -74,6 +79,6 @@ ES6 の Destructuring Assignment が使える環境では、以下のように B
 
 ```js
 var u32 = 0x0000ffee
-var [, a, b, c, d] = Bit.split(u32, [16, 1, 1, 1, 13]); // 先頭の16bit を読み捨てる
+var [, a, b, c, d] = Bit.split(u32, [16, 1, 1, 1, 13]); // 先頭 16bit は捨てる
 // a = 1, b = 1, c = 1, d = 0x1fee
 ```

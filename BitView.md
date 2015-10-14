@@ -13,10 +13,10 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
     - [BitView#r3](#bitviewprototyper3) - カーソルの位置から 3byte を読み込み UINT32 の値を返します
     - [BitView#r4](#bitviewprototyper3) - カーソルの位置から 4byte を読み込み UINT32 の値を返します
 - Read bytes and bit split
-    - [BitView#r1s](#bitviewprototyper1) - [BitView#r1](#bitviewprototyper1) で読み込んだ値を [Bit.split1](Bit#bitsplut) した結果を配列で返します
-    - [BitView#r2s](#bitviewprototyper2) - [BitView#r1](#bitviewprototyper2) で読み込んだ値を [Bit.split2](Bit#bitsplut) した結果を配列で返します
-    - [BitView#r3s](#bitviewprototyper3) - [BitView#r1](#bitviewprototyper3) で読み込んだ値を [Bit.split3](Bit#bitsplut) した結果を配列で返します
-    - [BitView#r4s](#bitviewprototyper3) - [BitView#r1](#bitviewprototyper4) で読み込んだ値を [Bit.split4](Bit#bitsplut) した結果を配列で返します
+    - [BitView#r1s](#bitviewprototyper1) - [BitView#r1](#bitviewprototyper1) で読み込んだ値を [Bit.split1](Bit#bitsplit) した結果を配列で返します
+    - [BitView#r2s](#bitviewprototyper2) - [BitView#r1](#bitviewprototyper2) で読み込んだ値を [Bit.split2](Bit#bitsplit) した結果を配列で返します
+    - [BitView#r3s](#bitviewprototyper3) - [BitView#r1](#bitviewprototyper3) で読み込んだ値を [Bit.split3](Bit#bitsplit) した結果を配列で返します
+    - [BitView#r4s](#bitviewprototyper3) - [BitView#r1](#bitviewprototyper4) で読み込んだ値を [Bit.split4](Bit#bitsplit) した結果を配列で返します
 - [BitView#length](#bitviewprototypelength) - BitViewが管理しているソースの長さを返します
 - [BitView#source](#bitviewprototypesource) - BitViewが管理しているソースへの参照を返します
 - [BitView#cursor](#bitviewprototypecursor) - BitViewが管理しているカーソルの値を取得し設定します

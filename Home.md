@@ -89,7 +89,7 @@ ES6 の Destructuring Assignment が使える環境では、以下のように B
 
 ```js
 var u16 = 0x0000ffee
-var [a, b, c, d] = Bit.split2(u16, [1, 1, 1, 13]);
+var [, a, b, c, d] = Bit.split2(u16, [1, 1, 1, 13]);
 // a = 1, b = 1, c = 1, d = 0x1fee
 ```
 

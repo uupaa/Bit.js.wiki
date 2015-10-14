@@ -9,12 +9,17 @@ Bit.mask(4)     // -> 0x0f
 
 // bit split by bit-pattern
 // Bit.splitN を使うとビットパターンを切り出せます
+// 戻り値の先頭には第一引数の値がそのまま格納されています
 Bit.split4(0xffff1234, [16,4,4,4,4])  // -> [0xffff1234, 0xffff, 0x1, 0x2, 0x3, 0x4]
                                       //     元の値      16bit   4bit 4bit 4bit 4bit
 
+Bit.split3(0xff1234, [16,4,4]) // -> [0xff1234, 0xff, 0x1, 0x2, 0x3, 0x4]
+Bit.split2(0x1234,   [8,8])    // -> [0x1234, 0x12, 0x34]
+Bit.split1(0xfe,     [2,2,4])  // -> [0xfe, 0x3, 0x3, 0xe]
+
 // With ES6 Destructuring Assignment
 // ES6 Destructuring Assignment と Bit.splitN を併用すると以下のように簡便に記述できます
-var [sourceValue, a, b, c] = Bit.split4(0x00001234, [16, 8, 8]);
+var [value, a, b, c] = Bit.split4(0x00001234, [16, 8, 8]); // -> value = 0x1234, a = 0x12, b = 0x3, c = 0x4
 
 // population count (counting 1 bits)
 Bit.popcnt(0x6) // -> 2

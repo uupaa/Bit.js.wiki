@@ -67,7 +67,6 @@ var d = u16 >>>  0 & 0x1fff; // -> 0x1fee
 
 また、DevTools の watch式 やコンソールに Bit.dump の結果を表示しつつ実装をすすめると良いでしょう。
 
-![](https://gyazo.com/f64197968c362f527b9c8589d7e7099f.png)
 ![](https://gyazo.com/9b7c4c5e434cd09990cdddaf49303dcd.png)
 
 

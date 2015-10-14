@@ -1,4 +1,4 @@
 [Spec](./Home)
 
 - [Bit API Spec](./Bit)
-- [BitView API Spec(./BitView)
+- [BitView API Spec](./BitView)

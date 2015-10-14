@@ -8,12 +8,12 @@ Bit.mask(2)     // -> 0x03
 Bit.mask(4)     // -> 0x0f
 
 // bit split by bit-pattern
-// Bit.split を使うとビットパターンを簡単に一括で切り出しできます
-Bit.split(0xffff1234, [16,4,4,4,4])  // -> [0xffff,0x1,0x2,0x3,0x4]
+// Bit.splitN を使うとビットパターンを切り出せます
+Bit.split4(0xffff1234, [16,4,4,4,4])  // -> [0xffff,0x1,0x2,0x3,0x4]
 
 // With ES6 Destructuring Assignment
-// ES6 Destructuring Assignment と Bit.split を併用すると以下のように簡便に記述できます
-var [u16, u8a, u8b] = Bit.split(0x00001234, [16, 8, 8]);
+// ES6 Destructuring Assignment と Bit.splitN を併用すると以下のように簡便に記述できます
+var [u16, u8a, u8b] = Bit.split4(0x00001234, [16, 8, 8]);
 
 // population count (counting 1 bits)
 Bit.popcnt(0x6) // -> 2
@@ -25,15 +25,14 @@ Bit.nlz(0x6)    // -> 29
 Bit.ntz(0x6)    // -> 1
 
 // binary dump
-Bit.bin(0x12345678, [4,4,8,4,4,8])
-// -> "0001, 0010, 00110100, 0101, 0110, 01111000"
-
-// binary(hex) dump
-// Bit.dump を使うとビットパターンをダンプできます 
-Bit.dump(0x12345678, [4,4,8,4,4,8]);
+// Bit.dump を使うとビットパターンを2進数とradixで指定した進数でダンプできます
+var bitPattern = [4,4,8,4,4,8];
+var radix = 16;
+Bit.dump(0x12345678, bitPattern, radix);
 // -> "0001(1), 0010(2), 00110100(34), 0101(5), 0110(6), 01111000(78)"
 
-// dump IEEE754 internal format
+// get IEEE754 expression
+// Bit.IEEE754 を使うと数値の IEEE754 表現を取得できます
 var doublePrecision = true;
 var u32array = Bit.IEEE754(0.15625, doublePrecision);
 Bit.bin(u32array[0], [1,11,20]) + Bit.bin(u32array[1], [32])
@@ -43,30 +42,30 @@ Bit.bin(u32array[0], [1,11,20]) + Bit.bin(u32array[1], [32])
 
 ## 開発フェーズと最適化について
 
-実装速度が鍵となる、開発の初期段階では Bit.split や Bit.dump を使って素早く記述し、
-デバッグが終わり、最適化が必要と判明した時に、改めてビット演算を使った式で書き直すとよいでしょう。
+実装速度が鍵となる、開発の初期段階では Bit.splitN や Bit.dump を使って素早く記述します。  
+デバッグが終わり、速度を計測し、最適化が必要と判明した時に、改めてビット演算を使った式で書き直すとよいでしょう。
 
 ```js
-// --- 開発中のコード ---
-var u32 = 0x0000ffee;
+// --- 開発中のコード(最適前の状態) ---
+var u16 = 0xffee;
 
-var bits = Bit.split(u32, [16, 1, 1, 1, 13]); // 先頭 16bit は捨てる
-var a = bits[1]; // -> 1
-var b = bits[2]; // -> 1
-var c = bits[3]; // -> 1
-var d = bits[4]; // -> 0x1fee
+var bits = Bit.split2(u16, [1, 1, 1, 13]);
+var a = bits[0]; // -> 1
+var b = bits[1]; // -> 1
+var c = bits[2]; // -> 1
+var d = bits[3]; // -> 0x1fee
 
 
 // --- 最適化を施したコード ---
-var u32 = 0x0000ffee;
+var u16 = 0xffee;
 
-var a = u32 >>> 15 & 0x1;    // -> 1
-var b = u32 >>> 14 & 0x1;    // -> 1
-var c = u32 >>> 13 & 0x1;    // -> 1
-var d = u32 >>>  0 & 0x1fff; // -> 0x1fee 
+var a = u16 >>> 15 & 0x1;    // -> 1
+var b = u16 >>> 14 & 0x1;    // -> 1
+var c = u16 >>> 13 & 0x1;    // -> 1
+var d = u16 >>>  0 & 0x1fff; // -> 0x1fee 
 ```
 
-また、DevTools の watch式 やコンソールに Bit.bin や Bit.dump の結果を表示しつつ実装をすすめると良いでしょう。
+また、DevTools の watch式 やコンソールに Bit.dump の結果を表示しつつ実装をすすめると良いでしょう。
 
 ![](https://gyazo.com/f64197968c362f527b9c8589d7e7099f.png)
 ![](https://gyazo.com/9b7c4c5e434cd09990cdddaf49303dcd.png)
@@ -78,7 +77,7 @@ ES6 の Destructuring Assignment が使える環境では、以下のように B
 パケットのヘッダ部分をパースする際などに有用です。
 
 ```js
-var u32 = 0x0000ffee
-var [, a, b, c, d] = Bit.split(u32, [16, 1, 1, 1, 13]); // 先頭 16bit は捨てる
+var u16 = 0x0000ffee
+var [a, b, c, d] = Bit.split2(u16, [1, 1, 1, 13]);
 // a = 1, b = 1, c = 1, d = 0x1fee
 ```

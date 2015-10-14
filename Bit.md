@@ -6,12 +6,15 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 ## API
 
 - [Bit.mask](#bitmask) - ビットマスクを生成します
-- [Bit.split](#bitsplit) - ビット列をビットパターンで切り出します
+- [Bit.split](#bitsplit) - 1byte分のビット列をビットパターンで切り出します
+    - Bit.split1 - 1byte分のビット列をビットパターンで切り出します
+    - Bit.split2 - 2byte分のビット列をビットパターンで切り出します
+    - Bit.split3 - 3byte分のビット列をビットパターンで切り出します
+    - Bit.split4 - 4byte分のビット列をビットパターンで切り出します
 - [Bit.popcnt](#bitpopcnt) - 1 のビットをカウントします
 - [Bit.nlz](#bitnlz) - 先頭から 0 のビットが何個連続しているかカウントします
 - [Bit.ntz](#bitntz) - 末尾から 0 のビットが何個連続しているかカウントします
-- [Bit.bin](#bitbin) - ビットパターンでビット列を切り出し、2進数文字列に変換します
-- [Bit.dump](#bitdump) - ビットパターンでビット列を切り出し、2進数と16進数の文字列に変換します
+- [Bit.dump](#bitdump) - ビットパターンでビット列を切り出し、2進数の文字列に変換します
 - [Bit.IEEE754](#bitieee754) - IEEE754 における数値のビット表現を返します
 
 ## Bit.mask
@@ -42,97 +45,98 @@ Bit.mask(32) // -> 0xffffffff
 
 ### 最適化
 
-開発の初期段階では Bit.mask や Bit.split を使って手早く記述し、
+開発の初期段階では Bit.mask や Bit.split*N* を使って手早く記述し、
 速度の最適化が必要となった場合は、ビット演算を使った式で書き直すのもよいでしょう。
 
 ```js
-// before
+// 最適化前のコード
 
 var u16 = 0x1234;
 
-// ES5
-var transport_error_indicator    = u16 >>> 15 & Bit.mask(1);
-var payload_unit_start_indicator = u16 >>> 14 & Bit.mask(1);
-var transport_priority           = u16 >>> 13 & Bit.mask(1);
-var PID                          = u16 >>>  0 & Bit.mask(13);
+// ES5 base
+var a = u16 >>> 15 & Bit.mask(1);
+var b = u16 >>> 14 & Bit.mask(1);
+var c = u16 >>> 13 & Bit.mask(1);
+var d = u16 >>>  0 & Bit.mask(13);
 
-// ES6 Destructuring Assignment が使える環境では、以下のように Bit.split を利用できます
-var [transport_error_indicator,
-     payload_unit_start_indicator,
-     transport_priority, PID] = Bit.split(u16, [16, 1, 1, 1, 13]);
+// ES6 base
+// ES6 の Destructuring Assignment が使える環境では、以下のように Bit.split を利用できます
+var [, a, b, c, d] = Bit.split2(u16, [1, 1, 1, 13]);
 ```
 
 ```js
-// after
+// 最適化後のコード
+
 var u16 = 0x1234;
 
-var transport_error_indicator    = u16 >>> 15 & 0x1;
-var payload_unit_start_indicator = u16 >>> 14 & 0x1;
-var transport_priority           = u16 >>> 13 & 0x1;
-var PID                          = u16 >>>  0 & 0x1fff; 
+var a = u16 >>> 15 & 0x1;
+var b = u16 >>> 14 & 0x1;
+var c = u16 >>> 13 & 0x1;
+var d = u16 >>>  0 & 0x1fff;
 ```
 
 ## Bit.split
 
-Bit.split(**u32**:UINT32, **pattern**:UINT8Array|Uint8Array = null):UINT32Array は、**u32** を **pattern** で切り出した UINT32 の配列を返します。
+Bit.split*N*(**u32**:UINT32, **bitPattern**:UINT8Array|Uint8Array):Uint32Array は、*N* バイト分のビット列を **bitPattern** で切り出した Uint32Array を返します。  
+*N* には 1〜4の数値が入ります。  
+戻り値の配列の先頭要素は u32 の値そのものになります。**bitPattern** で切り出した値は配列の2番目以降に格納されます。
 
-**pattern** には、切り出すビット数 **width** を配列 `[` **width** `, ...]` の形で指定します。ビットの切り出しは左から右方向に行います。  
-**width** には 0 〜 32 の値を指定します。**width** の合計が 32 を超える部分は無効になります。
+| バリエーション | bytes     |
+|----------------|-----------|
+| Bit.split1     | 1         |
+| Bit.split2     | 2         |
+| Bit.split3     | 3         |
+| Bit.split4     | 4         |
 
-**pattern** を省略すると **u32** を 1bit ずつ切り出した要素数32の配列を返します。
+**bitPattern** には、切り出すビット数を配列 `[` **bitWidth** `, ...]` の形で指定します。ビットの切り出しは左から右方向に行います。  
+**bitWidth** には 0 〜 32 の値を指定します。**bitWidth** の合計が 32 を超える部分は無効になります。
 
-`Bit.split(0x12345678, [16,8,4,4])` は以下のように解釈します。
+`Bit.split4(0x12345678, [16,8,4,4])` の実行結果は以下のようになります。
 
 ```js
-Bit.split(0x12345678, [16,8,4,4])
-//          ~~~~                 -> split 16 bits
-//              ~~               -> split  8 bits
-//                ~              -> split  4 bits
-//                 ~             -> split  4 bits
-// -> [0x1234, 0x56, 0x7, 0x8]
+Bit.split4(0x12345678, [16,8,4,4])
+//           ~~~~                 -> split 16 bits
+//               ~~               -> split  8 bits
+//                 ~              -> split  4 bits
+//                  ~             -> split  4 bits
+// -> [0x12345678, 0x1234, 0x56, 0x7, 0x8]
+//     u32の値     16bit   8bit  4bit 4bit
 ```
 
 ```js
 // 8bitづつ切り出します
-Bit.split(0x12345678, [8,8,8,8])
-// -> [0x12, 0x34, 0x56, 0x78]
+Bit.split4(0x12345678, [8,8,8,8])
+// -> [0x12345678, 0x12, 0x34, 0x56, 0x78]
 
 // 先頭の12bit(0x123)と残り20bit(0x45678)を切り出します
-Bit.split(0x12345678, [12,20])
-// -> [0x123, 0x45678]
+Bit.split4(0x12345678, [12,20])
+// -> [0x12345678, 0x123, 0x45678]
 
 // width に 0 を指定すると、戻り値に 0 を挿入する事ができます
-Bit.split(0x12345678, [0,8,0,8,0,8,0,8])
-// -> [0, 0x12, 0, 0x34, 0, 0x56, 0, 0x78]
+Bit.split4(0x12345678, [0,8,0,8,0,8,0,8])
+// -> [0x12345678, 0, 0x12, 0, 0x34, 0, 0x56, 0, 0x78]
 
 // width の合計値は最大 32 です。32 を越えた部分は無効になります
-// pattern に [4,8,32] を指定すると [4,8,20] と同じ結果になります
-Bit.split(0x12345678, [4,8,32])
-// -> [0x1, 0x23, 0x45678]
+// bitPattern に [4,8,32] を指定すると [4,8,20] と同じ結果になります
+Bit.split4(0x12345678, [4,8,32])
+// -> [0x12345678, 0x1, 0x23, 0x45678]
 
-// 第二引数(pattern)を省略すると1bit ずつ切り出します
-Bit.split(0x12345678)
-// -> [0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0,
-//     0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0]
-
-// Bit.split は u32 を常に 32bit で扱います
-// 16bit に収まる値( 0x1234 )を指定しても、
-// 32bit の 0x00001234 として扱います。ご注意ください
-Bit.split(0x1234, [4,4,4,4])
-// -> [0x1, 0x2, 0x3, 0x4] にはならず、[0x0, 0x0, 0x0, 0x0] になります
-
-// 16bit の値を扱う場合は、先頭の 16bit を読み捨ててください
-Bit.split(0x1234, [16,4,4,4,4])
-// -> [0x0000, 0x1, 0x2, 0x3, 0x4]
+// [注意してください]
+// Bit.split4 は u32 を常に 32bit で扱います
+// 16bit の値(0x0000〜0xffff)を扱う場合は、Bit.split2 を使ってください。
+Bit.split4(0x1234, [4,4,4,4])
+// -> [0x1234, 0x1, 0x2, 0x3, 0x4] にはならず、[0x1234, 0x0, 0x0, 0x0, 0x0] になります
+Bit.split2(0x1234, [4,4,4,4])
+// -> [0x1234, 0x1, 0x2, 0x3, 0x4]
 ```
 
 
 ### ES6 Destructuring Assignment と共に使用する
 
-ES6 Destructuring Assignment と Bit.split を併用すると以下のように簡便に記述できます。
+ES6 Destructuring Assignment と Bit.split を併用すると簡単に記述できます。
 
 ```js
-var [u16, u8a, u8b] = Bit.split(0x00001234, [16, 8, 8]);
+var [, u16, u8a, u8b] = Bit.split4(0x00001234, [16, 8, 8]);
 // u16 = 0x0000, u8a = 0x12, u8b = 0x34
 ```
 
@@ -176,36 +180,33 @@ Bit.dump(0x6, [32]) // -> "00000000000000000000000000000110(6)"
                                                           ~ -> 0 が 1 個
 ```
 
-## Bit.bin
-
-Bit.bin(**u32**:UINT32, **pattern**:UINT8Array|Uint8Array = null):String は、
-Bit.split(**u32**, **pattern**)を実行した結果を、2進数の文字列に変換して返します。
-
-**pattern** の書式は [Bit.split](#bitsplit) を参照してください。
-
-
-```js
-Bit.bin(0x12345678, [16,12,4])
-// -> "0001001000110100, 010101100111, 1000"
-       ~~~~~~~~~~~~~~~~                      -> 16 bits
-                         ~~~~~~~~~~~~        -> 12 bits
-                                       ~~~~  ->  4 bits
-```
-
 ## Bit.dump
 
-Bit.dump(**u32**:UINT32, **pattern**:UINT8Array|Uint8Array = null):String は、
-Bit.split(**u32**, **pattern**)を実行した結果を、2進数と16進数の文字列に変換して返します。
+Bit.dump(**u32**:UINT32, **bitPattern**:UINT8Array|Uint8Array, verbose:Boolean = false):String は、
+Bit.split4(**u32**, **bitPattern**)を実行した結果を、2進数の文字列に変換して返します。
 
-**pattern** の書式は [Bit.split](#bitsplit) を参照してください。
+**bitPattern** の書式は [Bit.split](#bitsplit) を参照してください。
 
 
 ```js
 Bit.dump(0x12345678, [16,12,4])
-// -> "0001001000110100(1234), 010101100111(567), 1000(8)",
-       ~~~~~~~~~~~~~~~~                                   -> 16 bits
-                               ~~~~~~~~~~~~               -> 12 bits
-                                                  ~~~~    ->  4 bits
+// -> "0001001000110100, 010101100111, 1000",
+       ~~~~~~~~~~~~~~~~
+            16bits       ~~~~~~~~~~~~
+                             12bits    ~~~~
+                                       4bits
+```
+
+**verbose** を true にすると、出力の先頭に **u32** の値を追加し、**bitPattern** のそれぞれの値に、10進数と16進数の値を追加します。
+
+```js
+Bit.dump(0x12345678, [16,12,4], true)
+// -> "00010010001101000101011001111000(0x12345678), 0001001000110100(4660,0x1234), 010101100111(1383,0x567), 1000(8,0x8)"
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               u32                                   ~~~~~~~~~~~~~~~~
+                                                          16bit                     ~~~~~~~~~~~~
+                                                                                        12bit                 ~~~~
+                                                                                                              4bit
 ```
 
 ## Bit.IEEE754
@@ -234,10 +235,10 @@ IEEE754 Single-precision floating-point format.
 var u32Array = Bit.IEEE754(0.15625);
 
 Bit.dump(u32Array[0], [1, 8, 23]);
-// -> "0(0), 01111100(7c), 01000000000000000000000(200000)"
+// -> "0, 01111100, 01000000000000000000000"
 
 Bit.dump(u32Array[1], [32]);
-// -> "00000000000000000000000000000000(0)"
+// -> "00000000000000000000000000000000"
 ```
 
 ### Double-precision
@@ -262,8 +263,9 @@ IEEE754 Double-precision floating-point format.
 var u32Array = Bit.IEEE754(0.15625, true);
 
 Bit.dump(u32Array[0], [1, 11, 20]);
-// -> "0(0), 01111111100(3fc), 01000000000000000000(40000)"
+// -> "0, 01111111100, 01000000000000000000"
 
 Bit.dump(u32Array[1], [32]);
-// -> "00000000000000000000000000000000(0)"
+// -> "00000000000000000000000000000000"
 ```
+

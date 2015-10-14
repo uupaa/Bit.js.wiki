@@ -35,7 +35,7 @@ Bit.dump(0x12345678, bitPattern, radix);
 // Bit.IEEE754 を使うと数値の IEEE754 表現を取得できます
 var doublePrecision = true;
 var u32array = Bit.IEEE754(0.15625, doublePrecision);
-Bit.bin(u32array[0], [1,11,20]) + Bit.bin(u32array[1], [32])
+Bit.dump(u32array[0], [1,11,20]) + Bit.dump(u32array[1], [32])
 // -> "0, 01111111100, 0100000000000000000000000000000000000000000000000000"
 ```
 

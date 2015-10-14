@@ -9,11 +9,12 @@ Bit.mask(4)     // -> 0x0f
 
 // bit split by bit-pattern
 // Bit.splitN を使うとビットパターンを切り出せます
-Bit.split4(0xffff1234, [16,4,4,4,4])  // -> [0xffff,0x1,0x2,0x3,0x4]
+Bit.split4(0xffff1234, [16,4,4,4,4])  // -> [0xffff1234, 0xffff, 0x1, 0x2, 0x3, 0x4]
+                                      //     元の値      16bit   4bit 4bit 4bit 4bit
 
 // With ES6 Destructuring Assignment
 // ES6 Destructuring Assignment と Bit.splitN を併用すると以下のように簡便に記述できます
-var [u16, u8a, u8b] = Bit.split4(0x00001234, [16, 8, 8]);
+var [sourceValue, a, b, c] = Bit.split4(0x00001234, [16, 8, 8]);
 
 // population count (counting 1 bits)
 Bit.popcnt(0x6) // -> 2
@@ -25,11 +26,16 @@ Bit.nlz(0x6)    // -> 29
 Bit.ntz(0x6)    // -> 1
 
 // binary dump
-// Bit.dump を使うとビットパターンを2進数とradixで指定した進数でダンプできます
+// Bit.dump を使うとビットパターンをダンプできます
 var bitPattern = [4,4,8,4,4,8];
-var radix = 16;
-Bit.dump(0x12345678, bitPattern, radix);
-// -> "0001(1), 0010(2), 00110100(34), 0101(5), 0110(6), 01111000(78)"
+
+Bit.dump(0x12345678, bitPattern);
+// -> "0001, 0010, 00110100, 0101, 0110, 01111000"
+
+// 第三引数(verbose) を true にすると情報量が増えます
+Bit.dump(0x12345678, bitPattern, true);
+// -> "00010010001101000101011001111000(0x12345678), 0001(1,0x1), 0010(2,0x2), 00110100(52,0x34), 0101(5,0x5), 0110(6,0x6), 01111000(120,0x78)"
+//     0x12345678 の2進数表現                            (10進数,16進数)
 
 // get IEEE754 expression
 // Bit.IEEE754 を使うと数値の IEEE754 表現を取得できます
@@ -80,3 +86,4 @@ var u16 = 0x0000ffee
 var [a, b, c, d] = Bit.split2(u16, [1, 1, 1, 13]);
 // a = 1, b = 1, c = 1, d = 0x1fee
 ```
+

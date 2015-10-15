@@ -51,7 +51,7 @@ Bit.dump(u32array[0], [1,11,20]) + Bit.dump(u32array[1], [32])
 
 
 // BitView
-// BitView を使うとバイナリヘッダのパース処理がコンビニエントに記述できます
+// BitView を使うとバイナリヘッダのパース処理をコンビニエントに記述できます
 var view = new BitView(new Uint8Array([0, 1, 2, 3, 0xFF, 0xFE, 0xFD, 0xFC]));
 
 view.rs4([8,8,8,8])         // -> [0x00010203, 0x00, 0x01, 0x02, 0x03]

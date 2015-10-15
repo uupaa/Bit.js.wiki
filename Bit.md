@@ -79,9 +79,11 @@ var d = u16 >>>  0 & 0x1fff;
 
 ## Bit.split
 
-Bit.split*N*(**u32**:UINT32, **bitPattern**:UINT8Array|Uint8Array):Uint32Array は、*N* バイト分のビット列を **bitPattern** で切り出した Uint32Array を返します。  
-*N* には 1〜4の数値が入ります。  
-戻り値の配列の先頭要素は u32 の値そのものになります。**bitPattern** で切り出した値は配列の2番目以降に格納されます。
+Bit.split*N*(**u32**:UINT32, **bitPattern**:UINT8Array|Uint8Array):UINT32Array は、*N* バイト分のビット列を **bitPattern** で切り出した UINT32Array を返します。
+
+*N* には 1〜4の数値が入ります。
+
+戻り値の配列の先頭要素は u32 の値です。**bitPattern** で切り出した値は配列の2番目以降に格納されます。
 
 | バリエーション | bytes     |
 |----------------|-----------|
@@ -270,4 +272,3 @@ Bit.dump(u32Array[0], [1, 11, 20]);
 Bit.dump(u32Array[1], [32]);
 // -> "00000000000000000000000000000000"
 ```
-

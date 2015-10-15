@@ -2,11 +2,6 @@ BitView は TypedArray に Bit.js の機能を付与したコンビニエント�
 
 バイナリデータのヘッダ部分のように、雑多な情報が必要最小限のビット数に収まるように圧縮された状態のデータを、一方向に読み進めながらビットで切り出すコードをすっきりと書けるようになります。
 
-## Namespace
-
-Spec exists into the WebModule namespace.
-see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)
-
 ## API
 
 - [new BitView](#new bitview) - BitView インスタンスを生成します

@@ -90,9 +90,7 @@ var d = u16 >>>  0 & 0x1fff; // -> 0x1fee
 
 
 ### Bit.js と ES6
-ES6 の Destructuring Assignment が使える環境では、以下のように Bit.split をさらに便利に使用できます。
-
-パケットのヘッダ部分をパースする際などに有用です。
+ES6 の Destructuring Assignment が使える環境では、さらに簡単に記述できるようになります。
 
 ```js
 var u16 = 0x0000ffee

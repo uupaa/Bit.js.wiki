@@ -39,6 +39,8 @@ Bit.mask(13) // -> 0x1fff
 Bit.mask(14) // -> 0x3fff
 Bit.mask(15) // -> 0x7fff
 Bit.mask(16) // -> 0xffff
+      :
+      :
 Bit.mask(31) // -> 0x7fffffff
 Bit.mask(32) // -> 0xffffffff
 ```

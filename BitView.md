@@ -16,9 +16,9 @@ BitView は TypedArray に Bit.js の機能を付与したコンビニエント�
     - [BitView#rs2](#bitviewprototypers) - [BitView#r2](#bitviewprototyper) で読み込んだ値を [Bit.split2](Bit#bitsplit) した結果を配列で返します
     - [BitView#rs3](#bitviewprototypers) - [BitView#r3](#bitviewprototyper) で読み込んだ値を [Bit.split3](Bit#bitsplit) した結果を配列で返します
     - [BitView#rs4](#bitviewprototypers) - [BitView#r4](#bitviewprototyper) で読み込んだ値を [Bit.split4](Bit#bitsplit) した結果を配列で返します
-- [BitView#length](#bitviewprototypelength) - BitViewが管理しているソースの長さを返します
-- [BitView#source](#bitviewprototypesource) - BitViewが管理しているソースへの参照を返します
-- [BitView#cursor](#bitviewprototypecursor) - BitViewが管理しているカーソルの値を取得し設定します
+- [BitView#length](#bitviewprototypelength) - BitViewで管理している source.length を返します
+- [BitView#source](#bitviewprototypesource) - BitViewで管理している source を返します
+- [BitView#cursor](#bitviewprototypecursor) - BitViewで管理している cursor を返します。設定もできます
 
 ## new BitView
 
@@ -35,10 +35,10 @@ var cursor = 0;
 var view   = new BitView(source, cursor);
 
 // 先頭から 4byte を読み込み Bit.split4 で分解する
-var [, a, b, c, d] = view.r4s([8, 8, 8, 8]); // a = 0, b = 1, c = 2, d = 3
+var [, a, b, c, d] = view.rs4([8, 8, 8, 8]); // a = 0, b = 1, c = 2, d = 3
 
 // 次の 4byte を読み込み Bit.split4 で分解する
-var [, e, f, g, h] = view.r4s([8, 8, 8, 8]); // e = 4, f = 5, g = 6, h = 7
+var [, e, f, g, h] = view.rs4([8, 8, 8, 8]); // e = 4, f = 5, g = 6, h = 7
 ```
 
 ## BitView.prototype.subview

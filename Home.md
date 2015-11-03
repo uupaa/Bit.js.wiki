@@ -10,17 +10,17 @@ Bit.mask(4)     // -> 0x0f
 // bit split by bit-pattern
 // Bit.splitN を使うとビットパターンを切り出せます
 // 戻り値の先頭には第一引数の値がそのまま格納されています
-Bit.split4(0xffff1234, [16,4,4,4,4])  // -> [0xffff1234, 0xffff, 0x1, 0x2, 0x3, 0x4]
-                                      //     arg value   16bit   4bit 4bit 4bit 4bit
+Bit.split4(0xffff1234, [16,4,4,4,4])  // -> [0xffff, 0x1, 0x2, 0x3, 0x4]
+                                      //         16    4    4    4    4    bit
 
-Bit.split3(0xff1234, [16,4,4]) // -> [0xff1234, 0xff, 0x1, 0x2, 0x3, 0x4]
-Bit.split2(0x1234,   [8,8])    // -> [0x1234, 0x12, 0x34]
-Bit.split1(0xfe,     [2,2,4])  // -> [0xfe, 0x3, 0x3, 0xe]
+Bit.split3(0xff1234, [16,4,4]) // -> [0xff, 0x1, 0x2, 0x3, 0x4]
+Bit.split2(0x1234,   [8,8])    // -> [0x12, 0x34]
+Bit.split1(0xfe,     [2,2,4])  // -> [0x3, 0x3, 0xe]
 
 // With ES6 Destructuring Assignment
 // ES6 Destructuring Assignment と Bit.splitN を併用すると以下のように簡便に記述できます
-var [value, a, b, c] = Bit.split4(0x00001234, [16, 8, 8]);
-// -> value = 0x1234, a = 0x12, b = 0x3, c = 0x4
+var [a, b, c] = Bit.split4(0x00001234, [16, 8, 8]);
+// -> a = 0x12, b = 0x3, c = 0x4
 
 // population count (counting 1 bits)
 Bit.popcnt(0x6) // -> 2
@@ -54,8 +54,8 @@ Bit.dump(u32array[0], [1,11,20]) + Bit.dump(u32array[1], [32])
 // BitView を使うとバイナリヘッダのパース処理をコンビニエントに記述できます
 var view = new BitView(new Uint8Array([0, 1, 2, 3, 0xFF, 0xFE, 0xFD, 0xFC]));
 
-view.rs4([8,8,8,8])         // -> [0x00010203, 0x00, 0x01, 0x02, 0x03]
-view.rs4([4,4,4,4,4,4,4,4]) // -> [0xFFFEFDFC, 0xF, 0xF, 0xF, 0xE, 0xF, 0xD, 0xF, 0xC]
+view.rs4([8,8,8,8])         // -> [0x00, 0x01, 0x02, 0x03]
+view.rs4([4,4,4,4,4,4,4,4]) // -> [0xF, 0xF, 0xF, 0xE, 0xF, 0xD, 0xF, 0xC]
 ```
 
 
@@ -94,7 +94,6 @@ ES6 の Destructuring Assignment が使える環境では、さらに簡単に�
 
 ```js
 var u16 = 0x0000ffee
-var [, a, b, c, d] = Bit.split2(u16, [1, 1, 1, 13]);
-// a = 1, b = 1, c = 1, d = 0x1fee
+var [a, b, c, d] = Bit.split2(u16, [1, 1, 1, 13]);
+// a = 0x1, b = 0x1, c = 0x1, d = 0x1fee
 ```
-

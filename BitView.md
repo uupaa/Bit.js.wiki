@@ -35,10 +35,10 @@ var cursor = 0;
 var view   = new BitView(source, cursor);
 
 // 先頭から 4byte を読み込み Bit.split4 で分解する
-var [, a, b, c, d] = view.rs4([8, 8, 8, 8]); // a = 0, b = 1, c = 2, d = 3
+var [a, b, c, d] = view.rs4([8, 8, 8, 8]); // a = 0, b = 1, c = 2, d = 3
 
 // 次の 4byte を読み込み Bit.split4 で分解する
-var [, e, f, g, h] = view.rs4([8, 8, 8, 8]); // e = 4, f = 5, g = 6, h = 7
+var [e, f, g, h] = view.rs4([8, 8, 8, 8]); // e = 4, f = 5, g = 6, h = 7
 ```
 
 ## BitView.prototype.subview
@@ -105,10 +105,5 @@ BitView#rs*N*([**bitPattern**](Bit#bitsplit):Uint8Array|UINT8Array):UINT32Array 
 var source = new Uint8Array([0, 1, 2, 3]);
 var view = new BitView(source, 0);
 
-view.rs4([8, 8, 8, 8]) // -> [0x00010203, 0x00, 0x01, 0x02, 0x03]
+view.rs4([8, 8, 8, 8]) // -> [0x00, 0x01, 0x02, 0x03]
 ```
-
-
-
-
-

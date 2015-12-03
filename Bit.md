@@ -6,11 +6,10 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 ## API
 
 - [Bit.mask](#bitmask) - ビットマスクを生成します
-- [Bit.split](#bitsplit) - 1byte分のビット列をビットパターンで切り出します
-    - Bit.split1 - 1byte分のビット列をビットパターンで切り出します
-    - Bit.split2 - 2byte分のビット列をビットパターンで切り出します
-    - Bit.split3 - 3byte分のビット列をビットパターンで切り出します
-    - Bit.split4 - 4byte分のビット列をビットパターンで切り出します
+- [Bit.split8](#bitsplit) - 8 bit分のビット列をビットパターンで切り出します
+- [Bit.split16](#bitsplit) - 16 bit分のビット列をビットパターンで切り出します
+- [Bit.split24](#bitsplit) - 24 bit分のビット列をビットパターンで切り出します
+- [Bit.split32](#bitsplit) - 32 bit分のビット列をビットパターンで切り出します
 - [Bit.popcnt](#bitpopcnt) - 1 のビットをカウントします
 - [Bit.nlz](#bitnlz) - 先頭から 0 のビットが何個連続しているかカウントします
 - [Bit.ntz](#bitntz) - 末尾から 0 のビットが何個連続しているかカウントします
@@ -63,7 +62,7 @@ var d = u16 >>>  0 & Bit.mask(13);
 
 // ES6 base
 // ES6 の Destructuring Assignment が使える環境では、以下のように Bit.split を利用できます
-var [, a, b, c, d] = Bit.split2(u16, [1, 1, 1, 13]);
+var [, a, b, c, d] = Bit.split16(u16, [1, 1, 1, 13]);
 ```
 
 ```js
@@ -79,58 +78,51 @@ var d = u16 >>>  0 & 0x1fff;
 
 ## Bit.split
 
-Bit.split*N*(**u32**:UINT32, **bitPattern**:UINT8Array|Uint8Array):UINT32Array は、*N* バイト分のビット列を **bitPattern** で切り出した値を格納した UINT32Array を返します。
+Bit.split*N*(**u32**:UINT32, **bitPattern**:UINT8Array|Uint8Array):UINT32Array は、*N* bit 分のバイト列を **bitPattern** で切り出した値を格納した UINT32Array を返します。
 
-*N* には 1〜4の数値が入ります。
+*N* には 8〜32の数値が入ります。
 
 **bitPattern** で切り出した値を配列の先頭から順番に格納します。
-
-| バリエーション | bytes     |
-|----------------|-----------|
-| Bit.split1     | 1         |
-| Bit.split2     | 2         |
-| Bit.split3     | 3         |
-| Bit.split4     | 4         |
 
 **bitPattern** には、切り出すビット数を配列 `[` **bitWidth** `, ...]` の形で指定します。ビットの切り出しは左から右方向に行います。  
 **bitWidth** には 0 〜 32 の値を指定します。**bitWidth** の合計が 32 を超える部分は無効になります。
 
-`Bit.split4(0x12345678, [16,8,4,4])` の実行結果は以下のようになります。
+`Bit.split32(0x12345678, [16,8,4,4])` の実行結果は以下のようになります。
 
 ```js
-Bit.split4(0x12345678, [16,8,4,4])
-//           ~~~~                 -> split 16 bits
-//               ~~               -> split  8 bits
-//                 ~              -> split  4 bits
-//                  ~             -> split  4 bits
+Bit.split32(0x12345678, [16,8,4,4])
+//            ~~~~                 -> split 16 bits
+//                ~~               -> split  8 bits
+//                  ~              -> split  4 bits
+//                   ~             -> split  4 bits
 // -> [0x1234, 0x56, 0x7, 0x8]
 //         16     8    4    4  bit
 ```
 
 ```js
 // 8bitづつ切り出します
-Bit.split4(0x12345678, [8,8,8,8])
+Bit.split32(0x12345678, [8,8,8,8])
 // -> [0x12, 0x34, 0x56, 0x78]
 
 // 先頭の12bit(0x123)と残り20bit(0x45678)を切り出します
-Bit.split4(0x12345678, [12,20])
+Bit.split32(0x12345678, [12,20])
 // -> [0x123, 0x45678]
 
 // width に 0 を指定すると、戻り値に 0 を挿入する事ができます
-Bit.split4(0x12345678, [0,8,0,8,0,8,0,8])
+Bit.split32(0x12345678, [0,8,0,8,0,8,0,8])
 // -> [0, 0x12, 0, 0x34, 0, 0x56, 0, 0x78]
 
 // width の合計値は最大 32 です。32 を越えた部分は無効になります
 // bitPattern に [4,8,32] を指定すると [4,8,20] と同じ結果になります
-Bit.split4(0x12345678, [4,8,32])
+Bit.split32(0x12345678, [4,8,32])
 // -> [0x1, 0x23, 0x45678]
 
 // [注意してください]
-// Bit.split4 は u32 を常に 32bit で扱います
-// 16bit の値(0x0000〜0xffff)を扱う場合は、Bit.split2 を使ってください。
-Bit.split4(0x1234, [4,4,4,4])
+// Bit.split32 は u32 を常に 32bit で扱います
+// 16bit の値(0x0000〜0xffff)を扱う場合は、Bit.split16 を使ってください。
+Bit.split32(0x1234, [4,4,4,4])
 // -> [0x1, 0x2, 0x3, 0x4] にはならず、[0x1234, 0x0, 0x0, 0x0, 0x0] になります
-Bit.split2(0x1234, [4,4,4,4])
+Bit.split16(0x1234, [4,4,4,4])
 // -> [0x1, 0x2, 0x3, 0x4]
 ```
 
@@ -140,7 +132,7 @@ Bit.split2(0x1234, [4,4,4,4])
 ES6 Destructuring Assignment と Bit.split を併用すると簡単に記述できます。
 
 ```js
-var [u16, u8a, u8b] = Bit.split4(0x00001234, [16, 8, 8]);
+var [u16, u8a, u8b] = Bit.split32(0x00001234, [16, 8, 8]);
 // u16 = 0x0000, u8a = 0x12, u8b = 0x34
 ```
 
@@ -187,7 +179,7 @@ Bit.dump(0x6, [32]) // -> "00000000000000000000000000000110(6)"
 ## Bit.dump
 
 Bit.dump(**u32**:UINT32, **bitPattern**:UINT8Array|Uint8Array, verbose:Boolean = false):String は、
-Bit.split4(**u32**, **bitPattern**)を実行した結果を、2進数の文字列に変換して返します。
+Bit.split32(**u32**, **bitPattern**)を実行した結果を、2進数の文字列に変換して返します。
 
 **bitPattern** の書式は [Bit.split](#bitsplit) を参照してください。
 
@@ -272,4 +264,5 @@ Bit.dump(u32Array[0], [1, 11, 20]);
 Bit.dump(u32Array[1], [32]);
 // -> "00000000000000000000000000000000"
 ```
+
 

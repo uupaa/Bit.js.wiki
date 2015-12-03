@@ -10,16 +10,16 @@ Bit.mask(4)     // -> 0x0f
 // bit split by bit-pattern
 // Bit.splitN を使うとビットパターンを切り出せます
 // 戻り値の先頭には第一引数の値がそのまま格納されています
-Bit.split4(0xffff1234, [16,4,4,4,4])  // -> [0xffff, 0x1, 0x2, 0x3, 0x4]
-                                      //         16    4    4    4    4    bit
+Bit.split32(0xffff1234, [16,4,4,4,4])  // -> [0xffff, 0x1, 0x2, 0x3, 0x4]
+                                       //         16    4    4    4    4    bit
 
-Bit.split3(0xff1234, [16,4,4]) // -> [0xff, 0x1, 0x2, 0x3, 0x4]
-Bit.split2(0x1234,   [8,8])    // -> [0x12, 0x34]
-Bit.split1(0xfe,     [2,2,4])  // -> [0x3, 0x3, 0xe]
+Bit.split24(0xff1234, [16,4,4]) // -> [0xff, 0x1, 0x2, 0x3, 0x4]
+Bit.split16(0x1234,   [8,8])    // -> [0x12, 0x34]
+Bit.split8(0xfe,      [2,2,4])  // -> [0x3, 0x3, 0xe]
 
 // With ES6 Destructuring Assignment
 // ES6 Destructuring Assignment と Bit.splitN を併用すると以下のように簡便に記述できます
-var [a, b, c] = Bit.split4(0x00001234, [16, 8, 8]);
+var [a, b, c] = Bit.split32(0x00001234, [16, 8, 8]);
 // -> a = 0x12, b = 0x3, c = 0x4
 
 // population count (counting 1 bits)
@@ -51,11 +51,26 @@ Bit.dump(u32array[0], [1,11,20]) + Bit.dump(u32array[1], [32])
 
 
 // BitView
-// BitView を使うとバイナリヘッダのパース処理をコンビニエントに記述できます
-var view = new BitView(new Uint8Array([0, 1, 2, 3, 0xFF, 0xFE, 0xFD, 0xFC]));
+// BitView を使うとバイナリデータ、特にビットで圧縮されたヘッダ部分を簡単にパースできます
+var bitView = new BitView(new Uint8Array([0, 1, 2, 3, 0xFF, 0xFE, 0xFD, 0xFC]));
 
-view.rs4([8,8,8,8])         // -> [0x00, 0x01, 0x02, 0x03]
-view.rs4([4,4,4,4,4,4,4,4]) // -> [0xF, 0xF, 0xF, 0xE, 0xF, 0xD, 0xF, 0xC]
+                    // read 32 bit
+bitView.u32         // -> 0x00010203
+
+                    // read 24 bit
+bitView.u24         // -> 0xFFFEFD
+
+                    // read 1 bit
+bitView.u1          // -> 0x1  `11111100` (0xFC)
+                    //          ~
+
+                    // read 2 bit
+bitView.u2          // -> 0x3  `11111100` (0xFC)
+                    //           ~~
+
+                    // read 5 bit
+bitView.u5          // -> 0x1C `11111100` (0xFC)
+                    //             ~~~~~
 ```
 
 
@@ -68,7 +83,7 @@ view.rs4([4,4,4,4,4,4,4,4]) // -> [0xF, 0xF, 0xF, 0xE, 0xF, 0xD, 0xF, 0xC]
 // --- 開発中のコード(最適前の状態) ---
 var u16 = 0xffee;
 
-var bits = Bit.split2(u16, [1, 1, 1, 13]);
+var bits = Bit.split16(u16, [1, 1, 1, 13]);
 var a = bits[0]; // -> 1
 var b = bits[1]; // -> 1
 var c = bits[2]; // -> 1
@@ -94,6 +109,6 @@ ES6 の Destructuring Assignment が使える環境では、さらに簡単に�
 
 ```js
 var u16 = 0x0000ffee
-var [a, b, c, d] = Bit.split2(u16, [1, 1, 1, 13]);
+var [a, b, c, d] = Bit.split16(u16, [1, 1, 1, 13]);
 // a = 0x1, b = 0x1, c = 0x1, d = 0x1fee
 ```

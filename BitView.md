@@ -11,6 +11,7 @@ BitView は ビット単位でデータを読み進める事ができる DataVie
 - [BitView#sg](#bitviewprototypesg) - カーソルの位置から ExpGolomb で符号化された数値を読み進め INT32 の値を返します
 - [BitView#byteAlign](#bitviewprototypebytealign) - カーソルをバイト境界にあわせます
 - [BitView#byteAligned](#bitviewprototypebytealigned) - カーソルがバイト境界にあっていれば true を返します
+- [BitView#EOS](#bitviewprototypeeos) - カーソルが終端に達していると true になります
 - [BitView#length](#bitviewprototypelength) - BitViewで管理している source.length を返します
 - [BitView#source](#bitviewprototypesource) - BitViewで管理している source を返します
 - [BitView#cursor](#bitviewprototypecursor) - BitViewで管理している cursor を返します。設定もできます
@@ -116,6 +117,13 @@ bv.ug() // -> 65536
 ## BitView.prototype.sg
 
 BitView#sg():INT32 は、BitView#ug の signed 版です
+
+## BitView.prototype.EOS
+
+BitView#EOS は、**cursor** >= **source**.length で true になります。
+
+EOS は End Of Source の略です。
+
 
 
 

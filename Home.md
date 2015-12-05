@@ -55,21 +55,21 @@ Bit.dump(u32array[0], [1,11,20]) + Bit.dump(u32array[1], [32])
 var bitView = new BitView(new Uint8Array([0, 1, 2, 3, 0xFF, 0xFE, 0xFD, 0xFC]));
 
                     // read 32 bit
-bitView.u32         // -> 0x00010203
+bitView.u(32)       // -> 0x00010203
 
                     // read 24 bit
-bitView.u24         // -> 0xFFFEFD
+bitView.u(24)       // -> 0xFFFEFD
 
                     // read 1 bit
-bitView.u1          // -> 0x1  `11111100` (0xFC)
+bitView.u(1)        // -> 0x1  `11111100` (0xFC)
                     //          ~
 
                     // read 2 bit
-bitView.u2          // -> 0x3  `11111100` (0xFC)
+bitView.u(2)        // -> 0x3  `11111100` (0xFC)
                     //           ~~
 
                     // read 5 bit
-bitView.u5          // -> 0x1C `11111100` (0xFC)
+bitView.u(5)        // -> 0x1C `11111100` (0xFC)
                     //             ~~~~~
 ```
 
@@ -112,3 +112,4 @@ var u16 = 0x0000ffee
 var [a, b, c, d] = Bit.split16(u16, [1, 1, 1, 13]);
 // a = 0x1, b = 0x1, c = 0x1, d = 0x1fee
 ```
+

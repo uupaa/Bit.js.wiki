@@ -1,7 +1,10 @@
 ## Namespace
 
-Spec exists into the WebModule namespace.
-see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)
+Bit.js is located in global.WebModule.Bit.
+To invoke more easily, [it can also be placed in global.UserAgent](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global).
+
+> Bit.js の名前空間は global.WebModule.Bit です。
+> より手軽に呼び出せるように、[global.Bit に配置することも可能です](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)。
 
 ## API
 
@@ -10,6 +13,9 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 - [Bit.split16](#bitsplit) - 16 bit分のビット列をビットパターンで切り出します
 - [Bit.split24](#bitsplit) - 24 bit分のビット列をビットパターンで切り出します
 - [Bit.split32](#bitsplit) - 32 bit分のビット列をビットパターンで切り出します
+- [Bit.reverse8](#bitreverse8) - 8 bit 値の左右のビットを反転させた値を返します
+- [Bit.reverse16](#bitreverse16) - 16 bit 値の左右のビットを反転させた値を返します
+- [Bit.reverse32](#bitreverse32) - 32 bit 値の左右のビットを反転させた値を返します
 - [Bit.popcnt](#bitpopcnt) - 1 のビットをカウントします
 - [Bit.nlz](#bitnlz) - 先頭から 0 のビットが何個連続しているかカウントします
 - [Bit.ntz](#bitntz) - 末尾から 0 のビットが何個連続しているかカウントします
@@ -134,6 +140,30 @@ ES6 Destructuring Assignment と Bit.split を併用すると簡単に記述で�
 ```js
 var [u16, u8a, u8b] = Bit.split32(0x00001234, [16, 8, 8]);
 // u16 = 0x0000, u8a = 0x12, u8b = 0x34
+```
+
+## Bit.reverse8
+
+Bit.reverse8(**u8**:UINT8):UINT8 は、**u8** の左右のビットを反転させた値を返します。
+
+```js
+Bit.reverse8(0b00001111); // -> 0b11110000
+```
+
+## Bit.reverse16
+
+Bit.reverse16(**u16**:UINT16):UINT16 は、**u16** の左右のビットを反転させた値を返します。
+
+```js
+Bit.reverse16(0b0000000011100000); // -> 0b0000011100000000
+```
+
+## Bit.reverse32
+
+Bit.reverse32(**u32**:UINT32):UINT32 は、**u32** の左右のビットを反転させた値を返します。
+
+```js
+Bit.reverse32(0b00010001000100010001000100010001); // -> 0b10001000100010001000100010001000
 ```
 
 ## Bit.popcnt

@@ -297,4 +297,9 @@ Bit.dump(u32Array[1], [32]);
 //     fraction 32 bits (31 ~ 0)
 ```
 
+sign と exponent を取り出すにはこのようにします
 
+```js
+var u32Array = Bit.IEEE754(0.15625, true); 
+var bitField = Bit.split32(u32Array[0], [1, 11]); // -> [0, 1020] [`0`, `01111111100`]
+```

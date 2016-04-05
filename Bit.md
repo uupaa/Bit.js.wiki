@@ -290,9 +290,11 @@ var u32Array = Bit.IEEE754(0.15625, true);
 
 Bit.dump(u32Array[0], [1, 11, 20]);
 // -> "0, 01111111100, 01000000000000000000"
+//   sign exponent     fraction 20 bits (51 ~ 32)
 
 Bit.dump(u32Array[1], [32]);
 // -> "00000000000000000000000000000000"
+//     fraction 32 bits (31 ~ 0)
 ```
 
 

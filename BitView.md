@@ -5,8 +5,8 @@ BitView は ビット単位でデータを読み進める事ができる DataVie
 ## API
 
 - [new BitView](#new bitview) - BitView インスタンスを生成します
-- [BitView#u](#bitviewprototypu) - カーソルの位置から 1〜32 bit を読み進め UINT32 の値を返します
-- [BitView#nu](#bitviewprototypnu) - カーソルの位置から 1〜32 bit を読み込み UINT32 の値を返します
+- [BitView#u](#bitviewprototypeu) - カーソルの位置から 1〜32 bit を読み進め UINT32 の値を返します
+- [BitView#nu](#bitviewprototypenu) - カーソルの位置から 1〜32 bit を読み込み UINT32 の値を返します
 - [BitView#ug](#bitviewprototypeug) - カーソルの位置から ExpGolomb で符号化された数値を読み進め UINT32 の値を返します
 - [BitView#sg](#bitviewprototypesg) - カーソルの位置から ExpGolomb で符号化された数値を読み進め INT32 の値を返します
 - [BitView#byteAlign](#bitviewprototypebytealign) - カーソルをバイト境界にあわせます

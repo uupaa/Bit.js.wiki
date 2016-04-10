@@ -72,7 +72,7 @@ view.cursor // -> 4
 
 ## BitView.prototype.nu
 
-- BitView#nu(bits:UINT8):UINT32 は、**source** の **cursor** と **bitCursor**の位置から 1 〜 23 bit を読み込み、値を返します
+- BitView#nu(bits:UINT8):UINT32 は、**source** の **cursor** と **bitCursor**の位置から 1 〜 32 bit を読み込み、値を返します
 
 読み込みを行いますが **cursor** と **bitCursor** は変化しません。  
 カーソルがオーバーランした部分(**source** の末尾よりも先のデータが存在しない部分を読み込もうとした場合)は、0x00 として扱います。

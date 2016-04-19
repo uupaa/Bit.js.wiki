@@ -208,7 +208,7 @@ Bit.dump(0x6, [32]) // -> "00000000000000000000000000000110(6)"
 
 ## Bit.dump
 
-Bit.dump(**u32**:UINT32, **bitPattern**:UINT8Array|Uint8Array, verbose:Boolean = false):String は、
+Bit.dump(**u32**:UINT32, **bitPattern**:UINT8Array|Uint8Array, **verbose**:Boolean = false):String は、
 Bit.split32(**u32**, **bitPattern**)を実行した結果を、2進数の文字列に変換して返します。
 
 **bitPattern** の書式は [Bit.split](#bitsplit) を参照してください。

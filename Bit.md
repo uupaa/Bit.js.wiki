@@ -109,7 +109,7 @@ Bit.split16(0x1234, [4,4,4,4])
 
 ### ES6 Destructuring Assignment と共に使用する
 
-ES6 Destructuring Assignment と Bit.split を併用すると簡単に記述できます。
+ES6 Destructuring Assignment と Bit.split を併用すると、より簡単に記述できます。
 
 ```js
 var [u16, u8a, u8b] = Bit.split32(0x00001234, [16, 8, 8]);

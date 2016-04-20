@@ -8,7 +8,8 @@ To invoke more easily, [it can also be placed in global.UserAgent](https://githu
 
 ## API
 
-- [Bit.mask](#bitmask) - ビットマスクを生成します
+- [Bit.n](#bitn) - 連続したnビットを取り出します
+- [Bit.contig](#bitcontig) - 連続している1ビットの数を数えます
 - [Bit.split8](#bitsplit) - 8 bit分のビット列をビットパターンで切り出します
 - [Bit.split16](#bitsplit) - 16 bit分のビット列をビットパターンで切り出します
 - [Bit.split24](#bitsplit) - 24 bit分のビット列をビットパターンで切り出します
@@ -18,68 +19,41 @@ To invoke more easily, [it can also be placed in global.UserAgent](https://githu
 - [Bit.reverse32](#bitreverse32) - 32 bit 値の左右のビットを反転させた値を返します
 - [Bit.popcnt](#bitpopcnt) - 1 のビットをカウントします
 - [Bit.nlz](#bitnlz) - 先頭から 0 のビットが何個連続しているかカウントします
+- [Bit.clz](#bitnlz) - Bit.nlz の alias です
 - [Bit.ntz](#bitntz) - 末尾から 0 のビットが何個連続しているかカウントします
+- [Bit.ctz](#bitctz) - Bit.ntz の alias です
 - [Bit.dump](#bitdump) - ビットパターンでビット列を切り出し、2進数の文字列に変換します
 - [Bit.IEEE754](#bitieee754) - IEEE754 における数値のビット表現を返します
 
-## Bit.mask
+## Bit.n
 
-Bit.mask(**width**:UINT8):UINT32 は、**width** で指定した幅のビットマスク値を返します。
+Bit.n(**value**:UINT32, **bitPattern**:UINT32):UINT32 は、**bitPattern** で指定した連続したnビットを取り出しビットシフトした値を返します。
+
+TCPのヘッダのような、バイナリデータの切り出しに活用できます。
 
 ```js
-Bit.mask(0)  // -> 0x0000
-Bit.mask(1)  // -> 0x0001
-Bit.mask(2)  // -> 0x0003
-Bit.mask(3)  // -> 0x0007
-Bit.mask(4)  // -> 0x000f
-Bit.mask(5)  // -> 0x001f
-Bit.mask(6)  // -> 0x003f
-Bit.mask(7)  // -> 0x007f
-Bit.mask(8)  // -> 0x00ff
-Bit.mask(9)  // -> 0x01ff
-Bit.mask(10) // -> 0x03ff
-Bit.mask(11) // -> 0x07ff
-Bit.mask(12) // -> 0x0fff
-Bit.mask(13) // -> 0x1fff
-Bit.mask(14) // -> 0x3fff
-Bit.mask(15) // -> 0x7fff
-Bit.mask(16) // -> 0xffff
-      :
-      :
-Bit.mask(31) // -> 0x7fffffff
-Bit.mask(32) // -> 0xffffffff
+Bit.n(0x000000ff, 0b00000000000000000000000011111100) // -> 0x3f
+Bit.n(0x000000ff, 0b00000000000000000000000011000000) // -> 0x03
+Bit.n(0x0000ffff, 0b00000000000000000111111000000000) // -> 0x3f
+Bit.n(0x0000ffff, 0b00000000000000001100000000000000) // -> 0x03
+Bit.n(0xffffffff, 0b01111110000000000000000000000000) // -> 0x3f
+Bit.n(0xffffffff, 0b11000000000000000000000000000000) // -> 0x03
 ```
 
-### 最適化
+## Bit.contig
 
-開発の初期段階では Bit.mask や Bit.split*N* を使って手早く記述し、
-速度の最適化が必要となった場合は、ビット演算を使った式で書き直すのもよいでしょう。
+Bit.contig(**bitPattern**:UINT32):UINT8 は、1のビットが幾つ連続しているかを返します。戻り値は 0 〜 32 の値になります。
 
 ```js
-// 最適化前のコード
-
-var u16 = 0x1234;
-
-// ES5 base
-var a = u16 >>> 15 & Bit.mask(1);
-var b = u16 >>> 14 & Bit.mask(1);
-var c = u16 >>> 13 & Bit.mask(1);
-var d = u16 >>>  0 & Bit.mask(13);
-
-// ES6 base
-// ES6 の Destructuring Assignment が使える環境では、以下のように Bit.split を利用できます
-var [, a, b, c, d] = Bit.split16(u16, [1, 1, 1, 13]);
+Bit.contig(0x0) // -> 0
+Bit.contig(0b11111100) // -> 6
+Bit.contig(0xffffffff) // -> 32
 ```
 
+`0b0101` のように 1 のビットが連続していない場合は正しく機能しません。
+
 ```js
-// 最適化後のコード
-
-var u16 = 0x1234;
-
-var a = u16 >>> 15 & 0x1;
-var b = u16 >>> 14 & 0x1;
-var c = u16 >>> 13 & 0x1;
-var d = u16 >>>  0 & 0x1fff;
+Bit.contig(0b101) // -> 3 (warn)
 ```
 
 ## Bit.split

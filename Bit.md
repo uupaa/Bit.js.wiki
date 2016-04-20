@@ -29,7 +29,7 @@ To invoke more easily, [it can also be placed in global.UserAgent](https://githu
 
 Bit.n(**value**:UINT32, **bitPattern**:UINT32):UINT32 は、**bitPattern** で指定した連続したnビットを取り出しビットシフトした値を返します。
 
-TCPのヘッダのような、バイナリデータの切り出しに活用できます。
+[TCPヘッダのような、バイナリデータの切り出しに活用できます](./Examples#read-tcp-header)。
 
 ```js
 Bit.n(0x000000ff, 0b00000000000000000000000011111100) // -> 0x3f

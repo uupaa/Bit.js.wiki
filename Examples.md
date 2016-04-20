@@ -64,4 +64,8 @@ function _read2(view) { // @ret UINT16
     return ((view.source[view.cursor++]  <<  8) |
              view.source[view.cursor++]) >>> 0;
 }
+
+function _read1(view) { // @ret UINT8
+    return view.source[view.cursor++] >>> 0;
+}
 ```

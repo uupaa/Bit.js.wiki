@@ -3,9 +3,10 @@ Bit.js is a JavaScript library that supports the analysis of binary data. It agg
 
 
 ```js
-// make bit mask
-Bit.mask(2)     // -> 0x03
-Bit.mask(4)     // -> 0x0f
+// get contiguous n bits.
+// 連続したnビットを取り出します
+Bit.n(0x000000ff, 0b00000000000000000000000011111100) // -> 0x3f,
+Bit.n(0x000000ff, 0b00000000000000000000000011000000) // -> 0x03,
 
 // bit split by bit-pattern
 // Bit.splitN を使うとビットパターンを切り出せます
@@ -23,13 +24,21 @@ var [a, b, c] = Bit.split32(0x00001234, [16, 8, 8]);
 // -> a = 0x12, b = 0x3, c = 0x4
 
 // population count (counting 1 bits)
+// 1のビットの数を数えます
 Bit.popcnt(0x6) // -> 2
+
+// count the number of contiguous 1 bits
+// 連続した1のビットの数を数えます
+Bit.contig(0b00111100) // -> 4
+Bit.contig(0b00000100) // -> 1
 
 // Number of Leading Zero
 Bit.nlz(0x6)    // -> 29
+Bit.clz(0x6)    // -> 29 (this function is an alias of Bit.nlz)
 
 // Number of Training Zero
 Bit.ntz(0x6)    // -> 1
+Bit.ctz(0x6)    // -> 1 (this function is an alias of Bit.ntz)
 
 // binary dump
 // Bit.dump を使うとビットパターンをダンプできます
@@ -76,8 +85,8 @@ bitView.u(5)        // -> 0x1C `11111100` (0xFC)
 
 ## 開発フェーズと最適化について
 
-実装速度が鍵となる、開発の初期段階では Bit.splitN や Bit.dump を使って素早く記述します。  
-デバッグが終わり、速度を計測し、最適化が必要と判明した時に、改めてビット演算を使った式で書き直すとよいでしょう。
+開発初期段階においては Bit.splitN や Bit.dump を使い、ザクザクと記述していきます。  
+ある程度実装が落ち着いたら、ベンチマークを取得し、特に効果的がある部分は、 Bit.n や直接ビット演算で書き直すとよいでしょう。
 
 ```js
 // --- 開発中のコード(最適前の状態) ---
@@ -89,8 +98,15 @@ var b = bits[1]; // -> 1
 var c = bits[2]; // -> 1
 var d = bits[3]; // -> 0x1fee
 
+// --- Bit.n を使うことで可読性を維持しつつ程々に最適化したコード ---
+var u16 = 0xffee;
 
-// --- 最適化を施したコード ---
+var a = Bit.n(u16, 0b1000000000000000); // -> 1
+var b = Bit.n(u16, 0b0100000000000000); // -> 1
+var c = Bit.n(u16, 0b0010000000000000); // -> 1
+var d = Bit.n(u16, 0b0001111111111111); // -> 0x1fee
+
+// --- 実行速度最適化を施したコード(可読性は下がっています) ---
 var u16 = 0xffee;
 
 var a = u16 >>> 15 & 0x1;    // -> 1

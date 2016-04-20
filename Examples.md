@@ -15,8 +15,8 @@ function _readTCPHeader(source,   // @arg Uint8Array
     var destination_port        = _read2(view);
     var sequence_number         = _read4(view);
     var anknowledgment_nunber   = _read4(view);
-    var heade_length            = Bit.n(_read1(view), 0b11110000);
-    var code_bits               = Bit.n(_read1(view), 0b00111111);
+    var heade_length            = Bit.n(_read1(view), 0b11110000); // 4 bits
+    var code_bits               = Bit.n(_read1(view), 0b00111111); // 6 bits
     var URG                     = !!(code_bits & 0b100000);
     var ACK                     = !!(code_bits & 0b010000);
     var PSH                     = !!(code_bits & 0b001000);

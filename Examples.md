@@ -46,7 +46,7 @@ function _readTCPHeader(source,   // @arg Uint8Array
         RST: RST,
         SYN: SYN,
         FIN: FIN,
-        tcp_window: tcp_window,
+        window_size: window_size,
         checksum: checksum,
         urgent: urgent,
         options: options,

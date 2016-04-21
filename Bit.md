@@ -9,7 +9,8 @@ To invoke more easily, [it can also be placed in global.UserAgent](https://githu
 ## API
 
 - [Bit.n](#bitn) - 連続したnビットを取り出します
-- [Bit.contig](#bitcontig) - 連続している1ビットの数を数えます
+- [Bit.cnl](#bitcnl) - 連続している1ビットの数を左側(MSB)から数えます
+- [Bit.cnr](#bitcnr) - 連続している1ビットの数を右側(LSB)から数えます
 - [Bit.split8](#bitsplit) - 8 bit分のビット列をビットパターンで切り出します
 - [Bit.split16](#bitsplit) - 16 bit分のビット列をビットパターンで切り出します
 - [Bit.split24](#bitsplit) - 24 bit分のビット列をビットパターンで切り出します
@@ -29,7 +30,11 @@ To invoke more easily, [it can also be placed in global.UserAgent](https://githu
 
 Bit.n(**value**:UINT32, **bitPattern**:UINT32):UINT32 は、**bitPattern** で指定した連続したnビットを取り出しビットシフトした値を返します。
 
-[TCPヘッダのような、バイナリデータの切り出しに利用できます](./Examples#read-tcp-header)。
+- **bitPattern** には1のビットが1つ以上連続している値を指定します
+    - 0x1, 0x3, 0xffff といった値を指定します
+    - 0x5 は1のビットが不連続なので指定できません
+    - `Bit.n(value, 0)` は 常に 0 を返します
+- [TCPヘッダのような、バイナリデータの切り出しに利用できます](./Examples#read-tcp-header)。
 
 ```js
 Bit.n(0x000000ff, 0b00000000000000000000000011111100) // -> 0x3f
@@ -40,20 +45,34 @@ Bit.n(0xffffffff, 0b01111110000000000000000000000000) // -> 0x3f
 Bit.n(0xffffffff, 0b11000000000000000000000000000000) // -> 0x03
 ```
 
-## Bit.contig
+## Bit.cnl
 
-Bit.contig(**bitPattern**:UINT32):UINT8 は、1のビットが幾つ連続しているかを返します。戻り値は 0 〜 32 の値になります。
+Bit.cnl(**bitPattern**:UINT32):UINT8 は、1のビットが幾つ連続しているかを左方向(MSB)から検索して返します。戻り値は 0 〜 32 の値になります。
 
 ```js
-Bit.contig(0x0) // -> 0
-Bit.contig(0b11111100) // -> 6
-Bit.contig(0xffffffff) // -> 32
+Bit.cnl(0x0)        // -> 0
+Bit.cnl(0b11001110) // -> 2
+//        ~~
+Bit.cnl(0b11111100) // -> 6
+//        ~~~~~~
+Bit.cnl(0xffffffff) // -> 32
+Bit.cnl(0b101)      // -> 1
+//        ~
 ```
 
-`0b0101` のように 1 のビットが連続していない場合は正しく機能しません。
+## Bit.cnr
+
+Bit.cnr(**bitPattern**:UINT32):UINT8 は、1のビットが幾つ連続しているかを右方向(LSB)から検索して返します。戻り値は 0 〜 32 の値になります。
 
 ```js
-Bit.contig(0b101) // -> 3 (warn)
+Bit.cnr(0x0)        // -> 0
+Bit.cnr(0b11001110) // -> 3
+//            ~~~
+Bit.cnr(0b11111100) // -> 6
+//        ~~~~~~
+Bit.cnr(0xffffffff) // -> 32
+Bit.cnr(0b101)      // -> 1
+//          ~
 ```
 
 ## Bit.split

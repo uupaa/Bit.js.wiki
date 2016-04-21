@@ -34,7 +34,7 @@ Bit.n(**value**:UINT32, **bitPattern**:UINT32):UINT32 は、**bitPattern** で�
     - 0x1, 0x3, 0xffff といった値を指定します
     - 0x5 は1のビットが不連続なので指定できません
     - `Bit.n(value, 0)` は 常に 0 を返します
-- [TCPヘッダのような、バイナリデータの切り出しに利用できます](./Examples#read-tcp-header)。
+- [TCPヘッダのような、バイナリデータの切り出しに利用できます](./Examples#read-tcp-header)
 
 ```js
 Bit.n(0x000000ff, 0b00000000000000000000000011111100) // -> 0x3f

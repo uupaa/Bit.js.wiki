@@ -3,7 +3,7 @@ Bit.js is a JavaScript library that supports the analysis of binary data. It agg
 
 
 ```js
-// get contiguous n bits.
+// get contiguous n bits (bit shift and mask).
 // 連続したnビットを取り出します
 Bit.n(0x000000ff, 0b00000000000000000000000011111100) // -> 0x3f,
 Bit.n(0x000000ff, 0b00000000000000000000000011000000) // -> 0x03,
@@ -27,10 +27,10 @@ var [a, b, c] = Bit.split32(0x00001234, [16, 8, 8]);
 // 1のビットの数を数えます
 Bit.popcnt(0x6) // -> 2
 
-// count the number of contiguous 1 bits
-// 連続した1のビットの数を数えます
-Bit.contig(0b00111100) // -> 4
-Bit.contig(0b00000100) // -> 1
+// count the number of contiguous 1 bits from Left-side or Right-side
+// 連続した1のビットの数を左方向または右方向から数えます
+Bit.cnl(0b11001110) // -> 2
+Bit.cnr(0b11001110) // -> 3
 
 // Number of Leading Zero
 Bit.nlz(0x6)    // -> 29

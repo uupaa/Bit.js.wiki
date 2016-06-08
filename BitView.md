@@ -11,6 +11,7 @@ BitView を使うと、動画データなどの雑多な情報が必要最小限
 - [BitView#sg](#bitviewprototypesg) - カーソルの位置から ExpGolomb で符号化された数値を**読み進め** INT32 の値を返します
 - [BitView#byteAlign](#bitviewprototypebytealign) - カーソルをバイト境界にあわせます
 - [BitView#byteAligned](#bitviewprototypebytealigned) - カーソルがバイト境界にあっていれば true を返します
+- [BitView#remainBites](#bitviewprototyperemainbits) - 残りのビット数を返します
 - [BitView#EOS](#bitviewprototypeeos) - カーソルが終端に達していると true になります
 - [BitView#length](#bitviewprototypelength) - BitViewで管理している source.length を返します
 - [BitView#source](#bitviewprototypesource) - BitViewで管理している source を返します
@@ -117,6 +118,24 @@ bv.ug() // -> 65536
 ## BitView.prototype.sg
 
 BitView#sg():INT32 は、BitView#ug の signed 版です
+
+## BitView.prototype.remainBits
+
+BitView#remainBits:UINT32 は残りのビット数を返します。  
+EOS 状態で 0 を返します。
+
+```js
+var view = new BitView(new Uint8Array([0, 1]));
+
+view.remainBits // 8 + 8 -> 16
+view.u(7)
+view.remainBits // 8 + 8 - 7 -> 9
+view.u(9)
+view.remainBits // 8 + 8 - 7 - 9 -> 0 (END OF STREAM)
+view.u(1)
+view.remainBits // 8 + 8 - 7 - 9 - 1 -> 0 (END OF STREAM)
+view.EOS        // true
+```
 
 ## BitView.prototype.EOS
 

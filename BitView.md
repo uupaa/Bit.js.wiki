@@ -127,13 +127,13 @@ EOS 状態で 0 を返します。
 ```js
 var view = new BitView(new Uint8Array([0, 1]));
 
-view.remainBits // 8 + 8 -> 16
+view.remainBits // 16
 view.u(7)
-view.remainBits // 8 + 8 - 7 -> 9
+view.remainBits // 9
 view.u(9)
-view.remainBits // 8 + 8 - 7 - 9 -> 0 (END OF STREAM)
+view.remainBits // 0 (END OF STREAM)
 view.u(1)
-view.remainBits // 8 + 8 - 7 - 9 - 1 -> 0 (END OF STREAM)
+view.remainBits // 0 (END OF STREAM)
 view.EOS        // true
 ```
 

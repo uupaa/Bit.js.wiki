@@ -1,6 +1,6 @@
 BitView は ビット単位でデータを読み進める事ができる [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView) です。
 
-BitView を使うと、動画データなどの雑多な情報が必要最小限のビット数に収まるようにビット単位で調整・圧縮された状態のバイナリデータから、必要な情報を取り出す処理をすっきりと書けるようになります。
+動画や音声などの、限界まで情報を切り詰めた雑多な構造体から、ビット単位でデータを切り出す処理をすっきり書けるようになります。
 
 ## API
 
